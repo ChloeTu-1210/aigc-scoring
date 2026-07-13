@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>首届全国高校AIGC优才创作营【打分系统】</title>
+<style>:root{--pri:#3865FF;--pri-d:#2a4ddb;--pri-l:#e8efff;--ok:#52c41a;--warn:#faad14;--danger:#ff4d4f;--bg:#f0f4fa;--card:#fff;--border:#e0e8f0;--radius:10px;--shadow:0 1px 8px rgba(56,101,255,.06);--shadow-lg:0 6px 24px rgba(56,101,255,.12)}*{margin:0;padding:0;box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);background-image:linear-gradient(rgba(56,101,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(56,101,255,.015) 1px,transparent 1px);background-size:40px 40px;color:#333;line-height:1.5;-webkit-tap-highlight-color:transparent;font-size:14px}button,a{font-family:inherit}.login-page{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#e8f4fd 0%,#d6eaf8 30%,#eef2fa 60%,#e8f4fd 100%);padding:16px;position:relative;overflow:hidden}.login-page::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 20% 30%,rgba(56,101,255,.12) 0,transparent 40%),radial-gradient(circle at 80% 70%,rgba(0,149,255,.1) 0,transparent 40%),radial-gradient(circle at 50% 50%,rgba(56,101,255,.06) 0,transparent 50%);z-index:0}.login-page::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(56,101,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,101,255,.04) 1px,transparent 1px);background-size:40px 40px;z-index:0}.login-bg{display:none}.login-box{position:relative;z-index:1}.login-box{background:#fff;border-radius:16px;padding:32px 24px;width:100%;max-width:380px;box-shadow:0 16px 48px rgba(56,101,255,.15);border:1px solid rgba(56,101,255,.1)}.login-box .logo{text-align:center;margin-bottom:20px}.login-box .logo-icon{width:48px;height:48px;background:linear-gradient(135deg,#3865FF,#0095FF);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:24px;margin-bottom:10px;box-shadow:0 4px 16px rgba(56,101,255,.3);position:relative;overflow:hidden}.login-box .logo-icon::after{content:'';position:absolute;top:0;left:-50%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:shine 3s infinite}@keyframes shine{0%{left:-50%}50%{left:150%}100%{left:150%}}.login-box h1{font-size:16px;text-align:center;color:#333;margin-bottom:2px;font-weight:700;line-height:1.4;background:linear-gradient(135deg,#333,#555);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.login-box .sub{text-align:center;color:var(--pri);font-size:12px;margin-bottom:24px;font-weight:600;letter-spacing:2px}.judge-select-label{font-size:12px;color:#666;margin-bottom:8px;font-weight:600;padding-left:8px;border-left:3px solid var(--pri);line-height:1.2}.judge-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin-bottom:16px;max-height:240px;overflow-y:auto;padding:2px}.judge-chip{padding:8px 6px;text-align:center;border:1.5px solid #e8e8e8;border-radius:8px;cursor:pointer;font-size:12px;color:#666;transition:all .2s;background:#fff}.judge-chip:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-l);transform:translateY(-1px)}.judge-chip.active{border-color:var(--pri);background:linear-gradient(135deg,var(--pri),#0095FF);color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(56,101,255,.3)}.login-btn{width:100%;padding:12px;background:linear-gradient(135deg,#3865FF,#0095FF);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .15s;box-shadow:0 4px 12px rgba(56,101,255,.25)}.login-btn:hover{background:linear-gradient(135deg,#2a4ddb,#0077dd);box-shadow:0 6px 16px rgba(56,101,255,.35)}.login-btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none}.login-tip{font-size:11px;color:#999;text-align:center;margin-top:16px;line-height:1.5;background:linear-gradient(135deg,#f8faff,#f0f5ff);padding:10px 14px;border-radius:8px;border:1px solid rgba(56,101,255,.08)}.main-page{display:none}.topbar{background:#fff;box-shadow:0 1px 3px rgba(56,101,255,.08);padding:0 14px;height:44px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#3865FF,#0095FF,#3865FF) 1}.topbar-left{display:flex;align-items:center;gap:6px;min-width:0}.topbar-left .logo-text{font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--pri),#0095FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.topbar-left .judge-info{font-size:11px;color:#999;white-space:nowrap}.topbar-right{display:flex;align-items:center;gap:6px;flex-shrink:0}.progress-badge{background:linear-gradient(135deg,var(--pri-l),#f0f5ff);padding:3px 8px;border-radius:16px;font-size:11px;color:var(--pri);white-space:nowrap;border:1px solid rgba(56,101,255,.15)}.progress-badge .done{color:var(--ok);font-weight:700}.btn{padding:5px 12px;border:none;border-radius:6px;cursor:pointer;font-size:12px;transition:all .15s;white-space:nowrap;font-weight:500}.btn-primary{background:linear-gradient(135deg,var(--pri),#0095FF);color:#fff;box-shadow:0 2px 8px rgba(56,101,255,.2)}.btn-primary:hover{background:linear-gradient(135deg,var(--pri-d),#0077dd);box-shadow:0 4px 12px rgba(56,101,255,.3)}.btn-success{background:linear-gradient(135deg,var(--ok),#73d13d);color:#fff;box-shadow:0 2px 8px rgba(82,196,26,.2)}.btn-success:hover{background:linear-gradient(135deg,#3da810,#5cb831);box-shadow:0 4px 12px rgba(82,196,26,.3)}.btn-warning{background:linear-gradient(135deg,var(--warn),#ff8c1a);color:#fff;box-shadow:0 2px 8px rgba(250,173,20,.2)}.btn-warning:hover{background:linear-gradient(135deg,#e0a012,#e87810);box-shadow:0 4px 12px rgba(250,173,20,.3)}.btn-outline{background:transparent;border:1px solid #c8d4e6;color:#666;transition:all .2s}.btn-outline:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-l)}.btn-lg{padding:10px 20px;font-size:14px;border-radius:8px}.btn-sm{padding:4px 8px;font-size:11px}.mode-tabs{display:flex;gap:0;padding:0 14px;background:#fff;border-bottom:1px solid var(--border)}.mode-tab{padding:8px 16px;cursor:pointer;font-size:13px;color:#999;border-bottom:2px solid transparent;transition:all .2s;position:relative}.mode-tab:hover{color:var(--pri)}.mode-tab.active{color:var(--pri);border-bottom-color:var(--pri);font-weight:600;background:linear-gradient(180deg,transparent,rgba(56,101,255,.04))}.content{padding:14px;max-width:1100px;margin:0 auto}.works-toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}.search-box{flex:1;min-width:120px;padding:7px 12px;border:1px solid #d9d9d9;border-radius:6px;font-size:13px;background:#fff;transition:all .2s}.search-box:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(56,101,255,.12);background:#fafcff}.filter-tabs{display:flex;gap:4px}.filter-tab{padding:5px 10px;border-radius:16px;font-size:11px;cursor:pointer;background:#fff;border:1px solid #e8e8e8;color:#666;transition:all .15s}.filter-tab.active{background:linear-gradient(135deg,var(--pri),#0095FF);color:#fff;border-color:var(--pri);box-shadow:0 2px 8px rgba(56,101,255,.25)}.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.work-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;border:2px solid transparent;display:flex;flex-direction:column;position:relative}.work-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pri),#0095FF);opacity:0;transition:opacity .2s;z-index:1}.work-card:hover::before{opacity:1}.work-card:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(56,101,255,.15)}.work-card.scored{border-color:var(--ok)}.work-card.scored::before{background:linear-gradient(90deg,var(--ok),#95de64);opacity:1}.work-card.partial{border-color:var(--warn)}.work-card.partial::before{background:linear-gradient(90deg,var(--warn),#ffd666);opacity:1}.work-card .poster{width:100%;aspect-ratio:16/9;object-fit:cover;background:#f5f7fa;display:block}.work-card .poster-placeholder{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#f0f4fa,#e8efff);display:flex;align-items:center;justify-content:center;color:#bbb;font-size:11px}.work-card .card-body{padding:8px 10px;display:flex;flex-direction:column;flex:1}.work-card .card-title{font-size:13px;font-weight:600;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;transition:color .2s}.work-card:hover .card-title{color:var(--pri)}.work-card .card-desc{font-size:11px;color:#999;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.work-card .card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;border-top:1px solid #f0f4fa}.work-card .card-id{font-size:10px;color:#ccc}.status-tag{padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600}.status-tag.done{background:linear-gradient(135deg,#e6f7ed,#d6f0de);color:var(--ok);border:1px solid rgba(82,196,26,.2)}.status-tag.partial{background:linear-gradient(135deg,#fff4e6,#ffe8cc);color:#d46b08;border:1px solid rgba(212,107,8,.2)}.status-tag.pending{background:#f5f5f5;color:#bbb;border:1px solid #e8e8e8}.detail-page{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}.detail-header{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);position:sticky;top:44px;z-index:50;background:#fff;box-shadow:0 2px 8px rgba(56,101,255,.06)}.detail-poster{width:120px;flex-shrink:0;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(56,101,255,.12);border:1px solid rgba(56,101,255,.1)}.detail-poster img{width:100%;display:block}.detail-poster .placeholder{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#f0f4fa,#e8efff);display:flex;align-items:center;justify-content:center;color:#bbb;font-size:11px}.detail-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}.detail-info h2{font-size:14px;margin-bottom:3px;line-height:1.3;font-weight:700}.detail-info h2 a{color:var(--pri);text-decoration:none}.detail-info h2 a:hover{text-decoration:underline}.detail-info .desc{font-size:12px;color:#888;margin-bottom:6px;font-style:italic}.detail-meta{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap;align-items:center}.detail-meta .meta-tag{background:linear-gradient(135deg,#f0f4fa,#e8efff);padding:2px 8px;border-radius:3px;font-size:10px;color:var(--pri);border:1px solid rgba(56,101,255,.1)}.goto-work-btn{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--warn),#ff8c1a);text-decoration:none;transition:all .2s;white-space:nowrap;box-shadow:0 2px 6px rgba(250,173,20,.3)}.goto-work-btn:hover{background:linear-gradient(135deg,#e0a012,#e87810);box-shadow:0 3px 8px rgba(250,173,20,.4)}.detail-sections{padding:12px 14px}.detail-section{margin-bottom:12px}.detail-section h4{font-size:12px;color:var(--pri);margin-bottom:4px;font-weight:600;padding-left:8px;border-left:3px solid var(--pri);line-height:1.2}.detail-section p{font-size:12px;line-height:1.7;color:#555;background:linear-gradient(135deg,#fafcff,#f5f8ff);padding:8px 12px;border-radius:6px;border-left:3px solid var(--pri)}.scoring-panel{background:linear-gradient(180deg,#f0f5ff,#f8faff);border-radius:var(--radius);padding:14px;margin:0 14px 12px;border:1px solid rgba(56,101,255,.2)}.scoring-panel h3{font-size:14px;margin-bottom:12px;color:#333;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--pri),#0095FF,transparent) 1;padding-bottom:6px;font-weight:700}.dimension-block{margin-bottom:14px}.dimension-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:linear-gradient(135deg,var(--pri-l),#f0f5ff);border-radius:6px;border-left:3px solid var(--pri)}.dimension-name{font-size:13px;font-weight:600;color:var(--pri)}.dimension-score{font-size:14px;font-weight:700;color:#333}.dimension-score .max{font-size:11px;color:#999}.score-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:0 10px}.score-item{display:flex;flex-direction:column;gap:2px}.score-item label{font-size:11px;color:#555;display:flex;justify-content:space-between}.score-item label .max-score{color:#aaa;font-size:10px}.score-item input{width:100%;padding:6px 8px;border:1px solid #d9d9d9;border-radius:5px;font-size:13px;text-align:center;transition:all .2s}.score-item input:hover{border-color:rgba(56,101,255,.4);background:#fafcff}.score-item input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 2px rgba(56,101,255,.15)}.score-item input.over-max{border-color:var(--danger);box-shadow:0 0 0 2px rgba(255,77,79,.1)}.total-score-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:linear-gradient(135deg,#3865FF,#0095FF);border-radius:6px;margin-top:10px;box-shadow:0 4px 12px rgba(56,101,255,.2)}.total-score-bar .label{color:#fff;font-size:13px;font-weight:600}.total-score-bar .value{color:#fff;font-size:24px;font-weight:700}.comment-section{margin:0 14px 12px}.comment-section h4{font-size:12px;color:#333;margin-bottom:4px;font-weight:600;padding-left:8px;border-left:3px solid var(--pri);line-height:1.2}.comment-section textarea{width:100%;min-height:60px;padding:8px 12px;border:1px solid #d9d9d9;border-radius:6px;font-size:12px;resize:vertical;font-family:inherit;line-height:1.5;transition:all .2s;background:#fff}.comment-section textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(56,101,255,.12);background:#fafcff}.detail-actions{display:flex;gap:8px;padding:0 14px 14px;justify-content:center}.detail-actions .btn-lg{flex:1;max-width:200px}.nav-back{display:flex;align-items:center;gap:4px;margin-bottom:10px;cursor:pointer;color:var(--pri);font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;transition:all .2s;display:inline-flex}.nav-back:hover{background:var(--pri-l);box-shadow:0 2px 6px rgba(56,101,255,.1)}.summary-toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}.judge-files-info{font-size:11px;color:#666}.summary-table-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}.summary-table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}.summary-table th{background:linear-gradient(135deg,#3865FF,#0095FF);color:#fff;padding:8px 5px;text-align:center;position:sticky;top:0;font-weight:600}.summary-table td{padding:6px 5px;text-align:center;border-bottom:1px solid #f0f4fa;transition:background .15s}.summary-table tbody tr:nth-child(odd){background:#fafcff}.summary-table tr:hover{background:linear-gradient(90deg,var(--pri-l),#f8faff)}.summary-table .rank{font-weight:700;color:var(--pri)}.summary-table .rank:first-child,.summary-table td:nth-child(1){background:linear-gradient(135deg,var(--pri-l),#f0f5ff)}.summary-table .work-title{text-align:left;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.summary-table .total-avg{font-weight:700;font-size:13px;background:linear-gradient(135deg,var(--pri),#0095FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.drop-zone{border:2px dashed #c8d4e6;border-radius:var(--radius);padding:28px 14px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:12px;background:linear-gradient(135deg,#fafcff,#f0f5ff)}.drop-zone:hover,.drop-zone.dragover{border-color:var(--pri);background:linear-gradient(135deg,var(--pri-l),#e8efff);box-shadow:0 4px 12px rgba(56,101,255,.1)}.drop-zone p{color:#999;font-size:12px;margin-top:4px}.drop-zone .icon{font-size:32px;color:#d9d9d9}.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 18px;border-radius:20px;font-size:12px;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.15)}.toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}.toast.success{background:linear-gradient(135deg,var(--ok),#73d13d);box-shadow:0 4px 16px rgba(82,196,26,.3)}.toast.error{background:linear-gradient(135deg,var(--danger),#ff7875);box-shadow:0 4px 16px rgba(255,77,79,.3)}.empty-state{text-align:center;padding:36px 16px;color:#bbb}.empty-state .icon{font-size:40px;margin-bottom:10px;opacity:.5}.admin-link{font-size:11px;color:var(--pri);text-align:center;margin-top:12px;cursor:pointer;padding:6px 12px;border-radius:6px;background:var(--pri-l);border:1px solid rgba(56,101,255,.12);transition:all .2s;font-weight:500}.admin-link:hover{background:linear-gradient(135deg,var(--pri),#0095FF);color:#fff;box-shadow:0 3px 10px rgba(56,101,255,.25)}.floating-panel{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:200;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(56,101,255,.15);padding:12px;display:none;flex-direction:column;gap:6px;min-width:130px;border:1px solid rgba(56,101,255,.15)}.floating-panel.show{display:flex}.floating-panel .fp-total{text-align:center;font-size:10px;color:#999}.floating-panel .fp-value{font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--pri),#0095FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;line-height:1.2;margin-bottom:1px}.floating-panel .btn{width:100%;text-align:center;padding:8px;font-size:12px}@media(max-width:768px){.topbar{padding:0 8px;height:40px}.topbar-left .logo-text{font-size:11px}.topbar-right{gap:3px}.progress-badge{font-size:10px;padding:2px 6px}.btn{padding:4px 6px;font-size:10px}.btn-sm{padding:3px 5px;font-size:10px}.content{padding:10px}.works-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.work-card .card-body{padding:6px 8px}.work-card .card-title{font-size:12px}.work-card .card-desc{display:none}.detail-header{position:static;gap:10px;padding:10px}.detail-poster{width:100px}.detail-info h2{font-size:13px}.detail-sections{padding:10px}.detail-section p{font-size:11px;padding:6px 10px}.scoring-panel{margin:0 10px 10px;padding:10px}.scoring-panel h3{font-size:13px}.score-items{grid-template-columns:1fr 1fr;gap:6px;padding:0 6px}.score-item input{padding:5px 6px;font-size:12px}.score-item label{font-size:10px}.dimension-header{padding:4px 8px}.dimension-name{font-size:12px}.dimension-score{font-size:13px}.total-score-bar{padding:8px 12px}.total-score-bar .value{font-size:20px}.comment-section{margin:0 10px 10px}.detail-actions{padding:0 10px 10px}.mode-tab{padding:6px 12px;font-size:12px}.login-box{padding:24px 18px}.judge-list{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));max-height:200px}.floating-panel{right:8px;left:8px;bottom:8px;top:auto;transform:none;flex-direction:row;min-width:0;align-items:center}.floating-panel .fp-total{flex:0 0 auto}.floating-panel .btn{flex:1}}@media(max-width:400px){.works-grid{grid-template-columns:1fr 1fr;gap:6px}.score-items{grid-template-columns:1fr}.detail-actions{flex-direction:column}.detail-actions .btn{width:100%;text-align:center}}
+</style>
+<style>body,html{margin:0;padding:0;width:100%;height:auto;min-height:100vh;overflow-x:hidden;overflow-y:scroll;background:#fafafa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;}#container,[id^="chart_"],[id*="echarts"],.chart-container{width:92% !important;max-width:820px !important;height:550px !important;margin:20px auto !important;padding:12px !important;box-sizing:border-box !important;background:#ffffff !important;border-radius:6px !important;box-shadow:0 2px 6px rgba(0,0,0,0.06) !important;}</style>
+<script>(function() {function applyResponsiveToAllCharts() {if (typeof echarts ==='undefined') return;document.querySelectorAll('div[id]').forEach(function(div) {var inst =echarts.getInstanceByDom(div);if (!inst) return;div.style.setProperty('width','92%','important');div.style.setProperty('max-width','820px','important');div.style.setProperty('height','400px','important');div.style.setProperty('margin','0 auto','important');div.style.setProperty('box-sizing','border-box','important');div.style.setProperty('background','#ffffff','important');div.style.setProperty('border-radius','6px','important');div.style.setProperty('box-shadow','0 2px 6px rgba(0,0,0,0.06)','important');inst.resize();});}
+ if (document.readyState ==='loading') {document.addEventListener('DOMContentLoaded',function() {setTimeout(applyResponsiveToAllCharts,100);});} else {setTimeout(applyResponsiveToAllCharts,100);}
+ window.addEventListener('load',function() {setTimeout(applyResponsiveToAllCharts,200);});})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div class="login-page" id="loginPage">
+<img class="login-bg" src="https://www.imgfox.cn/apis/uploads/20260709/0c72367b59cc4605/%E7%99%BB%E5%BD%95%E9%A1%B5%E8%83%8C%E6%99%AF2.jpg" alt="">
+<div class="login-box">
+<div class="logo"><div class="logo-icon"><svg viewBox="0 0 1024 1024" width="24" height="24"><path d="M284.439273 0h399.36l283.322182 284.392727v284.485818H170.682182V113.757091A113.757091 113.757091 0 0 1 284.392727 0z" fill="#fff" opacity="0.3"></path><path d="M284.439273 0h398.242909v170.682182c0 62.464 51.106909 113.245091 113.570909 113.757091h170.821818V930.909091a93.090909 93.090909 0 0 1-93.090909 93.090909H263.819636a93.090909 93.090909 0 0 1-93.090909-93.090909V113.757091A113.757091 113.757091 0 0 1 284.392727 0z" fill="#fff"></path><path d="M179.432727 398.242909H730.763636c67.677091 0 122.507636 50.920727 122.507637 113.757091v284.439273c0 62.836364-54.830545 113.803636-122.507637 113.803636H179.432727c-67.677091 0-122.554182-50.967273-122.554182-113.803636V512c0-62.836364 54.877091-113.757091 122.554182-113.757091z" fill="#fff" opacity="0.85"></path><path d="M341.317818 170.682182h170.449455a56.878545 56.878545 0 1 1 0 113.757091H341.317818a56.878545 56.878545 0 0 1 0-113.757091z" fill="#3865FF"></path><path d="M343.598545 512L227.607273 796.439273H276.48l28.253091-73.309091h129.582545l28.253091 73.309091H512L395.962182 512H343.598545z m-24.901818 175.290182l50.269091-128.698182h1.675637l49.803636 128.698182H318.650182zM568.878545 512v284.439273h56.878546V512h-56.878546z" fill="#3865FF"></path></svg></div></div>
+<h1>首届全国高校AIGC优才创作营</h1>
+<p class="sub">【打分系统】</p>
+<div class="judge-select-label">请选择您的评委身份</div>
+<div class="judge-list" id="judgeList"></div>
+<button class="login-btn" id="loginBtn" disabled onclick="doLogin()">开始打分</button>
+<p class="login-tip">打分进度自动保存到云端<br>选择同一姓名可继续上次打分<br>数据实时同步，换设备也不丢失</p>
+<p class="admin-link" onclick="doLoginAdmin()">进入汇总管理 →</p>
+</div>
+</div>
+<div class="main-page" id="mainPage">
+<div class="topbar">
+<div class="topbar-left">
+<span class="logo-text">AIGC优才创作营·打分</span>
+<span class="judge-info" id="judgeInfo"></span>
+</div>
+<div class="topbar-right">
+<span class="progress-badge" id="progressBadge">已完成 <span class="done">0</span>/80</span>
+<button class="btn btn-outline btn-sm" id="btnExport" onclick="exportData()">导出</button>
+<button class="btn btn-outline btn-sm" onclick="logout()">退出</button>
+</div>
+</div>
+<div class="mode-tabs">
+<div class="mode-tab active" id="tab-scoring" onclick="switchMode('scoring')">打分模式</div>
+<div class="mode-tab" id="tab-summary" onclick="switchMode('summary')">汇总模式</div>
+</div>
+<div class="content" id="scoringContent">
+<div class="works-toolbar">
+<input type="text" class="search-box" id="searchBox" placeholder="搜索作品标题..." oninput="renderWorks()">
+<div class="filter-tabs">
+<div class="filter-tab active" onclick="setFilter('all',this)">全部</div>
+<div class="filter-tab" onclick="setFilter('done',this)">已打分</div>
+<div class="filter-tab" onclick="setFilter('pending',this)">未打分</div>
+</div>
+</div>
+<div class="works-grid" id="worksGrid"></div>
+</div>
+<div class="content" id="detailContent" style="display:none">
+<div class="nav-back" onclick="tryBackToList()"><span>&larr; 返回列表</span></div>
+<div class="detail-page" id="detailPage"></div>
+</div>
+<div class="content" id="summaryContent" style="display:none">
+<div class="summary-toolbar">
+<button class="btn btn-primary btn-sm" onclick="loadSummaryFromCloud()" id="loadCloudBtn">从云端加载汇总</button>
+<span class="judge-files-info" id="judgeFilesInfo">点击上方按钮加载所有评委数据</span>
+<button class="btn btn-success btn-sm" onclick="exportSummary()" id="exportSummaryBtn" style="display:none">导出汇总表</button>
+<button class="btn btn-outline btn-sm" onclick="clearSummary()" id="clearSummaryBtn" style="display:none">重置</button>
+</div>
+<div class="summary-table-wrap" id="summaryTableWrap"></div>
+</div>
+</div>
+<div class="floating-panel" id="floatingPanel">
+<div class="fp-total">总分<span class="fp-value" id="fpTotal">0</span><span style="font-size:10px;color:#ccc">/100</span></div>
+<button class="btn btn-primary" onclick="saveScore()">保存评分</button>
+<button class="btn btn-outline" onclick="tryBackToList()">返回列表</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// ===== Supabase 配置 =====
+const SUPABASE_URL = 'https://bhjvwohxwfgdwwuddqiv.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_secret_pa80XrPrqdcGugxQ3lyyRw_yIjXThVe';
+
+// ===== 数据常量 =====
+const WORKS = [{"id":1,"title":"美味百里第三十一集","link":"https://www.bilibili.com/video/BV1nK9QBUErS","description":"百里飘香，舌尖再续传奇","intro":"本集延续美食探索之旅，深入百里山区寻找失传的野味秘方。主持人与当地老饕一同采集稀有菌菇，用古法炭烤还原百年前的山珍滋味。穿插食客真实反应，呈现色香味俱全的视觉盛宴。","inspiration":"灵感源自《舌尖上的中国》和日本《孤独的美食家》，结合B站用户对\"治愈系美食\"的热衷。我们特别加入\"百里\"地域概念，将美食与地理人文绑定，每集聚焦一种濒临消失的烹饪技艺。创作团队亲自走访西南山区，记录十位老厨师的口述史，从中提炼出\"火候即时辰\"的核心理念。","problems":"问题：野外拍摄受天气影响大，菌菇季节性难控制。解决方案：提前与当地农户建立供应预约，备用大棚种植的替代食材，并利用后期调色统一视觉温度。","improvements":"可加入观众投票决定下一集食材，增强互动性；增加食材卡路里或营养成分小贴士。"},{"id":2,"title":"第一视角系列丨沉浸式体验刘禅的一生","link":"https://www.bilibili.com/video/BV1o4Lc6qEMw","description":"亲历阿斗的乐不思蜀，你选投降还是血战？","intro":"本片以第一人称视角模拟刘禅从襁褓到亡国的完整人生。你将在关键节点（如白帝城托孤、魏军压境）做出选择，体验\"扶不起\"背后的无奈与智慧。真实历史事件与心理独白交织，结局多重。","inspiration":"受《隐形守护者》等互动剧启发，我们试图为\"昏君\"翻案。查阅《三国志》及裴松之注，发现刘禅的\"愚钝\"实为乱世生存策略。灵感还来自B站\"沉浸式\"热门标签，结合游戏化叙事，让观众亲自代入，感受帝王的两难。团队进行了历史顾问咨询，确保重大事件不偏离史实。","problems":"问题：历史定论与娱乐化的平衡。解决方案：设计\"史实模式\"和\"幻想模式\"两条线，并在开头注明哪些为虚构分支。技术难点在于多分支拍摄成本高，我们用AI换脸和动态分镜减少重拍。","improvements":"优化情感沉浸感，增加心跳感应和决策倒计时音效；可开发DLC补充其他人物视角（如诸葛亮）。"},{"id":3,"title":"张飞：亚洲十大名将是怎么个事儿？ 谁给我解释解释？？","link":"https://www.bilibili.com/video/BV1HyVZ6vE7z","description":"猛张飞能否挤进亚洲前十？不服来辩！","intro":"以脱口秀形式盘点亚洲历代名将，张飞作为\"黑马\"候选被反复对比。从韩国乙支文德到日本上杉谦信，用搞笑数据和夸张比喻论证张飞的排名争议，穿插《新三国》鬼畜片段。","inspiration":"来源于国内外军事论坛常年争论\"亚洲名将TOP10\"，张飞因《三国演义》深入人心但正史战绩较少，形成天然话题点。我们借鉴了\"历史排名\"类短视频的流量逻辑，结合B站鬼畜文化，用荒谬对比（如\"张飞吼声分贝 vs 蒙古骑射\"）制造笑点。文案参考了《亚洲战争简史》和日本NHK纪录片。","problems":"问题：史料不足，容易陷入空谈。解决方案：引入\"战斗力数值化\"系统，基于个人武力、战役胜率、后世影响进行加权，并公开计算公式，使争论有\"理\"可依。","improvements":"可邀请历史UP主联动辩论，增加弹幕投票功能，让观众参与排位，实时更新榜单。"},{"id":4,"title":"史蒂夫勇闯新三国2","link":"https://www.bilibili.com/video/BV1viodBsEMF","description":"我的世界穿越三国，像素风大战乱世！","intro":"游戏实况+动画短片，史蒂夫（我的世界主角）掉落在赤壁战场，用方块建造投石机、红石电路对抗曹军。第二集加入\"三国模组\"，招募刘备、孙权等成为村民，爆笑互动。","inspiration":"《我的世界》与三国的跨IP二创在B站一直火爆，我们延续前作\"用游戏逻辑解构历史\"的风格。灵感来自玩家自制的\"三国战争\"地图，并融入\"村民交易\"\"附魔\"等游戏梗。团队中有资深MC玩家，确保红石装置符合游戏物理。","problems":"问题：版权擦边风险。解决方案：所有模型均为原创重制，不直接使用官方材质，注明\"二次创作\"。游戏录制卡顿，采用分镜预渲染优化。","improvements":"增加\"史蒂夫 vs 吕布\"单挑动画；可发布模组包供玩家下载，形成社群共创。"},{"id":5,"title":"同事们来接牢权出村咯","link":"https://www.bilibili.com/video/BV1QtjU6KEXA","description":"办公室团建变三国劫狱，孙权等你救！","intro":"现代职场人穿越成东吴小兵，接孙权（被囚）逃出村庄的搞笑剧情。用公司茶水间、打印机等日常场景比拟军营，最后发现\"牢权\"其实是老板的恶作剧。","inspiration":"源于\"打工人\"文化的流行，将三国人物职场化。孙权被戏称\"孙十万\"，我们将其设定为被同事调侃的\"绩效不达标领导\"。参考综艺《团建吧！》的破冰游戏，结合\"密室逃脱\"元素。","problems":"问题：现代梗与古代背景的融合突兀。解决方案：所有穿越者都戴\"工牌\"，用PPT述职形式汇报劫狱计划，形成统一画风。","improvements":"增强角色技能差异化，如\"会计\"算战力，\"程序员\"黑掉敌军烽火台，增加团队协作感。"},{"id":6,"title":"三国杀，司马懿年轻时候为何不谋反","link":"https://www.bilibili.com/video/BV143j36pEx9","description":"隐忍哲学：司马懿早年的\"怂\"是智慧还是胆小？","intro":"利用《三国杀》卡牌数据（如\"鬼才\"\"反馈\"技能）解析司马懿青年时期的心理，结合史实（如装病拒曹、辅佐曹丕）分析其不谋反的理性计算——等待时机，而非忠诚。","inspiration":"受\"狼人杀\"和\"三国杀\"解说启发，将游戏技能与历史行为对照。我们查阅了《晋书·宣帝纪》，强调司马懿前期\"藏拙\"是为后期高平陵之变蓄力。灵感还来自B站\"历史人物心理分析\"热门系列。","problems":"问题：游戏粉与历史粉的接受度差异。解决方案：片头区分\"游戏视角\"和\"史料视角\"，用双屏对比展示。","improvements":"可制作互动时间轴，点击不同年龄弹出对应技能和事件，让观众自主探索。"},{"id":7,"title":"王者最强人脉王！真能摇一车面包人","link":"https://www.bilibili.com/video/BV1zS7D6XEaG","description":"王者荣耀版\"摇人\"大战，一呼百应不是梦！","intro":"以《王者荣耀》为背景，展示某英雄（如刘备）的\"人脉\"技能——团战时瞬间召唤多名好友助阵（实为五黑）。用夸张特效表现\"面包人\"（即面包车拉来的路人队友），笑点密集。","inspiration":"来自王者玩家常说的\"摇人\"梗，结合\"面包人\"网络流行语。我们参考了\"五黑阵容\"搞笑视频，设计一个\"人脉值\"系统，随着击杀和助攻累积，可召唤\"外卖小哥\"等趣味援军。","problems":"问题：过度恶搞可能影响游戏平衡。解决方案：所有召唤为娱乐效果，不涉及真实游戏数据，注明\"纯属虚构\"。","improvements":"增加真实玩家语音彩蛋，如\"兄弟来抓下\"，提升代入感。"},{"id":8,"title":"曹操惊呆了！张飞在长坂坡现烤爆辣牛肺，辣烟封桥！","link":"https://www.bilibili.com/video/BV1yYLi6nE7W","description":"长坂坡变身烧烤摊，张飞辣哭曹军！","intro":"经典长坂坡之战被改编成美食番，张飞不吼叫，改烤牛肺，用变态辣烟雾呛退敌军。曹操被辣得鼻涕直流，大喊\"撤！\"全程高能，无厘头。","inspiration":"受B站\"美食+历史\"混剪启发，如\"诸葛亮烤鱼\"等。我们将\"暴脾气\"张飞与\"重口味\"烧烤结合，灵感来自川渝火锅的麻辣文化。团队认为用嗅觉（辣烟）替代声波攻击更具喜剧张力。","problems":"问题：历史严肃性被破坏。解决方案：片头加\"恶搞预警\"，并设置历史小贴士科普真实长坂坡。","improvements":"加入\"辣度计量器\"动画，观众发送弹幕\"加辣\"可触发特效。"},{"id":9,"title":"昭君打辅助全集","link":"https://www.bilibili.com/video/BV1qFdYBoExV","description":"王昭君不当和亲公主，改当游戏辅助！","intro":"王者荣耀英雄王昭君的搞笑日常，她不再吟唱冰冻，而是专职辅助射手，用\"恋爱脑\"操作（如为救ADC闪现挡大）制造笑料，穿插现代女生宿舍对话。","inspiration":"王者荣耀中王昭君定位法师，但玩家常开发\"辅助流\"。我们将其与历史上\"和亲\"的被动角色对比，创造\"主动辅助\"的反差。灵感来自B站\"女大学生宿舍\"系列。","problems":"问题：技能效果与游戏不符。解决方案：所有操作均基于游戏实际技能，只是用法\"奇葩\"，如用大招清兵线。","improvements":"增加\"辅助战绩\"评分系统，观众投票决定昭君每局评分，影响结局。"},{"id":10,"title":"谁是关平","link":"https://www.bilibili.com/video/BV1mwRTBiEn2","description":"关羽养子关平的身世之谜大揭秘！","intro":"用侦探片形式调查关平的真实身份，正史中他是关羽亲子还是养子？通过《三国志》《蜀记》等文献对比，结合民间传说和戏曲形象，最后给出合理推论。","inspiration":"B站历史区常有\"关平之谜\"讨论，我们将其包装成\"走近科学\"风格。灵感来自\"关羽身世\"考据热，团队查阅了《三国志·关张马黄赵传》及地方族谱。","problems":"问题：史料矛盾，结论难统一。解决方案：片尾开放多种可能性，让观众自行判断，不强行定论。","improvements":"可制作\"时间线\"图解，并邀请观众提供家族族谱线索。"},{"id":11,"title":"未语泪先流","link":"https://www.bilibili.com/video/BV1YuoTBSEhi","description":"三国虐心时刻混剪，未出声已泪目","intro":"精选《新三国》《三国演义》等影视剧中催泪片段（如关羽败走麦城、孔明秋风五丈原），配合李清照诗词和现代纯音乐，剪成情感向短片，无台词却直击人心。","inspiration":"受B站\"无声哭戏\"混剪启发，我们想挖掘三国英雄的脆弱一面。选取经典镜头，通过色调、慢放和哀伤配乐强化悲剧感。灵感来自日本\"物哀\"美学。","problems":"问题：版权素材多，需规避。解决方案：使用官方授权片段或已过版权期的影视，并添加二次创作声明。","improvements":"可增加用户投稿片段，做成系列合集。"},{"id":12,"title":"假如邓紫棋看了800遍新三国再唱《泡沫》","link":"https://www.bilibili.com/video/BV1ak5965EKi","description":"当邓紫棋的《泡沫》遇见新三国鬼畜，破音式翻唱！","intro":"AI模拟邓紫棋的声音，把《泡沫》歌词改编成三国台词（如\"曹操的泡沫，一碰就破\"），画面配合《新三国》经典桥段，副歌部分高音鬼畜化，魔性洗脑。","inspiration":"源自B站鬼畜区\"邓紫棋×三国\"的二创热潮。我们利用AI歌声合成技术，将歌词与历史事件押韵，如\"赤壁的火，烧不尽我\"。灵感来自\"万物皆可泡沫\"的梗。","problems":"问题：AI声音版权争议。解决方案：注明为AI虚拟演唱，非真人翻唱，并添加水印\"仅供娱乐\"。","improvements":"优化音画同步，增加\"弹幕歌词\"特效，让观众跟唱。"},{"id":13,"title":"沉浸式体验穿越到三国给大胃王典韦做一日三餐","link":"https://www.bilibili.com/video/BV13WTa6aEmw","description":"给典韦做饭，一顿要吃十斤肉！","intro":"你穿越成典韦的私人厨师，需在三餐内满足其惊人食量。从杀猪到烤全羊，用第一视角展示烹饪全程，最后典韦因吃太饱无法上马，被曹操怒斥。搞笑与厨艺结合。","inspiration":"\"大胃王\"网红与三国猛将结合，灵感来自\"给张飞做饭\"等热门系列。我们参考了汉代饮食典籍，设计符合时代的食材和烹饪工具，增加历史真实感。","problems":"问题：食材选择受限（汉代无辣椒等）。解决方案：采用\"古法新做\"，用茱萸替代辣椒，并标注现代改良。","improvements":"增加\"饥饿值\"UI，随剧情波动，提升紧迫感。"},{"id":14,"title":"大明天团","link":"https://www.bilibili.com/video/BV1aS7Y6fEAc","description":"明朝皇帝们组团出道，C位之争！","intro":"将明朝十六帝打造成偶像男团，朱元璋为制作人，朱棣为舞蹈担当，朱厚照为rap担当。用选秀综艺形式讲述明朝兴衰，寓教于乐。","inspiration":"B站\"历史人物偶像化\"趋势，如\"唐宋八大家男团\"。我们选取明朝最具话题的皇帝，参考《大明风华》等剧人设，结合现代男团运作模式。","problems":"问题：过度娱乐化可能冒犯历史爱好者。解决方案：每集片尾附\"历史真相\"小专栏，严肃科普。","improvements":"开发\"打榜\"机制，观众投票决定下一集镜头量。"},{"id":15,"title":"洛克王国差评如潮！爆杀三国杀！评分1.8！口碑烂完！【网梗指南】","link":"https://www.bilibili.com/video/BV1pCGJ6ZERj","description":"洛克王国手游翻车？评分怒刷1.8，三国杀躺枪！","intro":"用数据盘点洛克王国手游上线后的差评潮，对比三国杀早期口碑，分析玩家愤怒点（氪金、bug、情怀透支）。以搞笑吐槽为主，穿插真实玩家评论。","inspiration":"紧跟游戏圈热点，洛克王国与三国杀都是童年IP，我们借势\"评分大战\"梗。灵感来自B站\"网梗指南\"系列，团队收集了TapTap、贴吧数千条评价。","problems":"问题：主观评价易引战。解决方案：罗列正反双方观点，保持中立，只呈现数据。","improvements":"加入实时评分截图，并设置\"真香\"预测环节。"},{"id":16,"title":"听懂掌声，但是有点听不懂！","link":"https://www.bilibili.com/video/BV1tJR4BdEqs","description":"成功学演讲翻车，鸡汤变毒药！","intro":"模仿经典\"听懂掌声\"演讲，但台词被替换成高数公式和哲学悖论，观众一脸懵。最后演讲者自己破防，承认\"我也不懂\"。讽刺伪成功学。","inspiration":"源自B站鬼畜\"听懂掌声\"原梗，我们将其\"学术化\"，融合了哥德尔不完备定理等，制造荒诞感。灵感来自\"凡尔赛文学\"的解构。","problems":"问题：笑点过于学术，门槛高。解决方案：在画面角落加\"名词解释\"气泡，降低理解成本。","improvements":"可增加\"难度选择\"模式，简单版用普通鸡汤，困难版用相对论。"},{"id":17,"title":"作品《奉先》圆我儿时英雄梦！若吕布重活一世，三国又该是何局面。#libtv","link":"https://www.bilibili.com/video/BV16ALB6UE42","description":"吕布重生，能否逆天改命？","intro":"原创动画短片，假设吕布在白门楼殒命后重生回到丁原时期，带着记忆提前收服张辽、高顺，并联合曹操对抗袁绍。最终画面定格在\"如果\"的开放式结局。","inspiration":"童年玩《三国群英传》时总幻想吕布不死的路线。我们结合\"重生文\"潮流，参考B站\"#libtv\"标签的创作生态，以高质量动画呈现。剧情设计参考了《火凤燎原》的多智近妖。","problems":"问题：成本高，动画制作周期长。解决方案：采用三渲二技术，降低手绘工作量，关键打斗用动态分镜。","improvements":"可开启\"编剧征集\"活动，让观众投递后续剧情，采纳者署名。"},{"id":18,"title":"沉浸式体验给张飞做饭到底有多难","link":"https://www.bilibili.com/video/BV1KxjQ6NE5n","description":"张飞暴躁挑食，做顿饭容易吗？","intro":"第一视角，你穿越成张飞家厨子，必须做出既饱腹又顺气的饭菜。张飞因战事不顺随时掀桌，你要应对突发状况（如敌军来袭、猪肉被偷）。美食+生存挑战。","inspiration":"延续\"给三国武将做饭\"系列，张飞的\"粗犷\"与\"挑剔\"形成反差。灵感来自《三国演义》中张飞嗜酒、脾气爆，我们设计\"醒酒汤\"\"安神粥\"等菜式。","problems":"问题：重复性较高。解决方案：每集加入不同危机事件，如\"关羽来访点菜\"\"刘备突然检查卫生\"，增加变数。","improvements":"增加\"满意度\"进度条，若低于阈值则被罚站军姿。"},{"id":19,"title":"沉浸式体验，穿越到三国给赵云做战前餐","link":"https://www.bilibili.com/video/BV1edTT6YEwF","description":"赵云战前必吃清单大揭秘！","intro":"你需在长坂坡大战前为赵云准备一份\"能量餐\"，既要轻便又要高蛋白。用现代营养学知识，在汉代条件下做出\"健身餐\"，赵云吃完七进七出更带劲。","inspiration":"网上常有\"赵云健身\"梗，我们结合运动营养学，将现代轻食概念植入古代。灵感来自\"古代武将吃什么\"科普视频。","problems":"问题：汉代食材有限（无西兰花等）。解决方案：用野菜、鸡胸肉替代，并注明\"古代版增肌餐\"。","improvements":"可加入\"卡路里消耗\"动画，与赵云冲阵次数联动。"},{"id":20,"title":"谁来当无皮村新村长啊？","link":"https://www.bilibili.com/video/BV1ehRTB2EFM","description":"无皮村（王者皮肤稀缺英雄）选举，谁最惨？","intro":"王者荣耀中常年没有新皮肤的英雄们（如成吉思汗、司马懿）举办\"无皮村\"村长竞选，各自拉票，爆笑吐槽天美。最终以\"全体村民抗议\"结尾。","inspiration":"\"无皮村\"是王者玩家著名梗，我们模仿综艺竞选形式，为每个\"无皮\"英雄设计人设（如成吉思汗\"老人与海\"）。灵感来自B站\"皮肤吐槽\"二创。","problems":"问题：可能涉及游戏厂商敏感。解决方案：以玩笑形式表达，不攻击官方，结尾呼吁玩家理性。","improvements":"可制作\"皮肤许愿墙\"，收集观众最想出的皮肤，转达官方。"},{"id":21,"title":"辟谣！赤壁真的在霍尔木兹海峡吗？","link":"https://www.bilibili.com/video/BV1wcdzBHEuM","description":"赤壁古战场位置大辩论，霍尔木兹离奇躺枪！","intro":"针对网络传闻\"赤壁之战发生在伊朗霍尔木兹\"，用地理、气候、史料三重考证，逐一驳斥，最后确认湖北蒲圻。附带搞笑地图动画，展示\"如果真在伊朗\"的荒诞场景。","inspiration":"网络\"历史地理\"谣言屡见不鲜，我们选取最离谱的\"赤壁国外说\"进行趣味辟谣。灵感来自B站\"地理冷知识\"系列。","problems":"问题：考据枯燥。解决方案：加入虚拟导游\"小迪\"，用旅行vlog形式带领观众实地对比两地风貌。","improvements":"增加\"谣言指数\"评级，为常见历史谣言打分。"},{"id":22,"title":"曹操三笑（校园版）","link":"https://www.bilibili.com/video/BV1LMjQ62EzN","description":"曹操在校园的三次社死瞬间！","intro":"把\"曹操三笑\"典故改编成校园喜剧：曹操（学生会主席）在运动会、文艺汇演、期末考三次笑场，每次都被老师抓包，最后成为全校笑柄。青春搞笑。","inspiration":"经典\"曹操三笑\"是《三国演义》名场面，我们将其映射到校园生活，保留\"笑完就倒霉\"的套路。灵感来自\"名著校园化\"短视频风潮。","problems":"问题：原作笑点与校园场景契合度。解决方案：对应三次笑分别关联\"跑步摔倒\"\"假唱\"\"零分卷\"，强化因果关系。","improvements":"可增加\"校服\"\"课本\"等细节彩蛋，提升代入感。"},{"id":23,"title":"ai还原邵氏风格《三国战纪》第二关","link":"https://www.bilibili.com/video/BV19sQEBzEpg","description":"AI重塑街机经典，邵氏武侠风拉满！","intro":"用AI绘画+滤镜将《三国战纪》第二关（火烧博望坡）转化为邵氏电影风格，包括复古色调、武打音效和字幕特效，全程无真人，但极具怀旧质感。","inspiration":"街机《三国战纪》是80后、90后经典，邵氏武侠则代表华人动作美学。我们利用Stable Diffusion逐帧重绘，并参考《独臂刀》等电影调色。","problems":"问题：AI动作连贯性差。解决方案：采用关键帧人工修复+抽帧补偿，保持打斗流畅。","improvements":"可加入\"原版对比\"双画面，让观众滑动比较。"},{"id":24,"title":"《新三国买瓜》","link":"https://www.bilibili.com/video/BV1cM9QB7ENd","description":"新三国人物买瓜，瓜保熟吗？","intro":"套用《征服》中刘华强买瓜的经典桥段，将《新三国》角色（如曹操、刘备）置于西瓜摊前，用三国台词改写\"这瓜保熟吗\"，最后因\"瓜皮是绿色\"而引发混战。","inspiration":"\"买瓜\"梗是B站长盛不衰的素材，我们将其与《新三国》台词融合（如\"我砍了一辈子人，还不能砍个瓜？\"）。灵感来自\"跨界鬼畜\"。","problems":"问题：梗太老，需翻新。解决方案：加入\"扫码付钱\"\"好评返现\"等现代元素，增加新笑点。","improvements":"可制作\"瓜摊地图\"，让观众选择不同角色买瓜，触发不同结局。"},{"id":25,"title":"三国天意【完整版】-当老三刘关张穿越新三国","link":"https://www.bilibili.com/video/BV1wk5u6iEAJ","description":"刘关张三人穿越到《新三国》片场，吐槽乱改历史！","intro":"原创动画，刘关张（老三版）因意外穿越到高希希版《新三国》拍摄现场，看到自己被魔改，怒斥导演。三人用\"正史\"纠正\"演义\"，最后闹出一场乌龙。","inspiration":"\"新三国\"雷人台词常被吐槽，我们让\"正主\"亲自降维打击。灵感来自\"穿越吐槽\"类型小说。团队研读《三国志》与《新三国》剧本，找出多处不符。","problems":"问题：对比调侃可能引发粉丝对立。解决方案：片头声明\"艺术效果，非贬低任何作品\"，并强调\"各有千秋\"。","improvements":"可增加\"弹幕辩论\"功能，让观众实时站队。"},{"id":26,"title":"如果守街亭的是赵云，还会被诸葛亮斩杀吗#街亭 #张郃 #赵云 #马谡","link":"https://www.bilibili.com/video/BV1R4736NEsK","description":"街亭换赵云，历史会改写吗？","intro":"假设性历史推演，赵云替代马谡守街亭，利用赵云谨慎性格和丰富经验，分析他可能采取的策略（如依山扎营、派斥候），最终推断张郃能否突破。严谨军棋推演。","inspiration":"马谡失街亭是三国迷永恒话题，赵云是公认\"完人\"，形成对比。我们采用兵棋推演软件，模拟双方兵力、地形、天气。灵感来自\"如果历史\"类视频。","problems":"问题：纯理论推演缺乏实证。解决方案：邀请军事历史爱好者做顾问，标注推演不确定性。","improvements":"开发\"推演器\"小工具，让用户调整参数（兵力、士气）自行模拟。"},{"id":27,"title":"张郃：居然有人问换赵云守街亭丢了，诸葛亮会怎么惩罚他？！！","link":"https://www.bilibili.com/video/BV1NAEK63EXp","description":"张郃亲自回应\"赵云守街亭\"假设，笑谈罚不罚！","intro":"以张郃视角（AI配音）回应网络热议，嘲讽\"赵云守街亭\"假设，称\"赵云若来，我直接撤\"，并分析诸葛亮对赵云的\"特殊保护\"，最后暗示\"马谡是替罪羊\"。","inspiration":"我们为张郃立\"毒舌评论员\"人设，借用AI语音合成，模仿其河北口音。灵感来自\"历史人物吐槽\"自媒体。","problems":"问题：语气可能过于主观。解决方案：加入\"史料弹窗\"佐证每句评论的依据。","improvements":"增加\"张郃信箱\"环节，选读观众提问。"},{"id":28,"title":"华佗买瓜，但过于商务","link":"https://www.bilibili.com/video/BV1WhQgBYEjX","description":"华佗开刀买瓜，手术刀切瓜，严谨流程！","intro":"华佗（外科医生）买瓜，全程用手术器械消毒、无菌操作、缝合瓜皮，最后开\"处方\"要求退货，理由是\"糖分超标\"。医生职业病笑点。","inspiration":"延续\"买瓜\"梗，赋予华佗医生特质，将\"开刀\"与\"切瓜\"双关。灵感来自医疗剧《外科风云》。","problems":"问题：医学操作细节易出错。解决方案：咨询医学生，确保术语正确，但也允许艺术夸张。","improvements":"可加入\"医疗科普\"小贴士，每集科普一个手术常识。"},{"id":29,"title":"《AI易中天品新三国》第13集_狭吕布传","link":"https://www.bilibili.com/video/BV1RJJH6qEb8","description":"AI易中天用评书方式讲吕布，趣味横生！","intro":"用AI生成易中天声音和形象，品评《新三国》中吕布的\"狭\"（勇而无谋），结合《三国志》和演义，以\"品三国\"风格调侃\"三姓家奴\"的悲剧。","inspiration":"易中天《品三国》是经典，我们让AI延续未完成的吕布篇。文本参考易中天早年讲座，模仿其语言风格。灵感来自\"AI名人复刻\"趋势。","problems":"问题：易中天IP授权风险。解决方案：注明\"AI模仿，非真实本人\"，并强调学术探讨性质。","improvements":"可制作\"易中天AI表情包\"互动弹幕。"},{"id":30,"title":"还记得儿时的三国战纪吗？你们都多少钱一个币呢？#怀旧游戏","link":"https://www.bilibili.com/video/BV1tHGo6BEg6","description":"街机三国战纪怀旧，晒出你的币价！","intro":"以街机厅背景，回忆《三国战纪》玩法、角色、隐藏秘籍，采访不同年龄玩家\"当年一币几毛\"，穿插游戏实况和今昔对比，引发集体怀旧。","inspiration":"《三国战纪》30周年之际，我们借势怀旧经济。灵感来自\"街机厅回忆\"系列短视频。团队收集了各地币价变迁数据。","problems":"问题：受众年龄局限。解决方案：增加\"手游版\"现况对比，吸引年轻观众。","improvements":"发起\"最美街机厅\"照片征集，优秀作品可作下期素材。"},{"id":31,"title":"一分钟看完诸葛瞻的一生","link":"https://www.bilibili.com/video/BV1GoG46AEJh","description":"诸葛瞻（诸葛亮之子）速览，虎父有犬子？","intro":"快节奏解说诸葛瞻从出生到绵竹战死的46年，重点突出其\"名臣之后\"的压力、与宦官黄皓的斗争、最后战死沙场的悲壮。结尾评价\"是否辱没家门\"。","inspiration":"诸葛瞻常被忽略，我们想用\"一分钟\"格式填补知识空白。灵感来自\"历史人物速览\"系列。参考《三国志·诸葛亮传》附瞻传。","problems":"问题：信息压缩易失真。解决方案：片尾附\"详细资料\"链接，供深入阅读。","improvements":"可制作\"诸葛世家\"族谱图，一键查看所有成员。"},{"id":32,"title":"王者风云之绝代双娇 1-10集","link":"https://www.bilibili.com/video/BV1n7V36qEkb","description":"王者荣耀女英雄群像剧，双娇争霸！","intro":"十集连续短剧，以貂蝉、王昭君、花木兰等女英雄为主角，展开竞技、友情、爱情故事。每集独立又串联，采用二次元画风。","inspiration":"王者女英雄人气高，我们打造女性向剧情。灵感来自\"王者同人动画\"。团队有专业编剧，设计\"姐妹情深\"与\"竞争\"双线。","problems":"问题：人物关系易混乱。解决方案：每集开头放\"关系图\"，方便观众记忆。","improvements":"开发\"换装\"系统，根据剧情解锁不同皮肤。"},{"id":33,"title":"诸葛亮骂死王朗，但是马克思怒骂《必修四》","link":"https://www.bilibili.com/video/BV1AEGj6EEPF","description":"经典骂战融合政治课，诸葛亮用唯物史观批王朗！","intro":"将诸葛亮骂王朗的台词改写为马克思主义哲学内容（如\"历史是人民创造的\"），王朗反驳\"唯心论\"，最后诸葛亮胜出，并用\"生产力决定生产关系\"总结。","inspiration":"\"诸葛亮骂王朗\"是鬼畜宝库，我们尝试\"学术化恶搞\"，结合高中政治必修四（哲学）。灵感来自\"用马克思怼人\"系列。","problems":"问题：可能被误解为政治玩笑。解决方案：内容严格基于课本，不歪曲，旨在趣味科普。","improvements":"增加\"知识点弹窗\"，对应每句哲学原理，方便学习。"},{"id":34,"title":"邵氏风格《三国战纪》第五关","link":"https://www.bilibili.com/video/BV17sREBnELn","description":"AI复刻邵氏第五关，经典黄忠箭阵！","intro":"延续系列，AI将《三国战纪》第五关（黄忠救主）转为邵氏武侠风，突出弓箭特写和血腥斩杀，色调更浓郁。","inspiration":"前几集好评，第五关选择黄忠\"箭术\"最能体现邵氏动作美学。灵感来自张彻电影《新独臂刀》。","problems":"问题：AI处理复杂动作（如射箭）易变形。解决方案：手动修正关键帧，并加入\"慢动作\"特效掩盖。","improvements":"可加入\"观影模式\"和\"游戏模式\"切换。"},{"id":35,"title":"国民老戏骨魏宗万离世，那个熬死曹家的司马懿永远退场了","link":"https://www.bilibili.com/video/BV16aV66SEsD","description":"魏宗万版司马懿纪念视频，致敬经典！","intro":"回顾魏宗万在《三国演义》中饰演的司马懿，从年轻到老迈的精彩片段，结合他其他影视作品，配以哀伤旁白，悼念这位艺术家。","inspiration":"魏宗万去世是2026年文化界大事，我们以经典角色\"司马懿\"为切入点，表达哀思。灵感来自B站\"纪念\"类混剪。","problems":"问题：需避免过度消费逝者。解决方案：专注艺术成就，不涉及私生活，片尾号召观众重温经典。","improvements":"可开放\"致敬弹幕\"墙，收集观众留言。"},{"id":36,"title":"刘华强和宋老虎，但是都熟读新三国","link":"https://www.bilibili.com/video/BV1qJLg6PEUR","description":"买瓜梗×新三国，刘华强宋老虎飙三国台词！","intro":"经典《征服》刘华强、宋老虎对话，但全部替换成《新三国》台词（如\"我砍你如同杀鸡\"），形成错位搞笑。两人最后因\"不懂新三国\"而打起来。","inspiration":"将两个热门鬼畜素材（买瓜、新三国）叠加，创造\"台词互换\"喜剧。灵感来自\"音mad\"创作。","problems":"问题：台词衔接需自然。解决方案：精心挑选语义相近的台词，如\"这瓜保熟吗\"对应\"吾剑未尝不利\"。","improvements":"增加\"台词联想\"功能，点击可看原剧片段对比。"},{"id":37,"title":"第一视角系列丨沉浸式体验姜维的一生","link":"https://www.bilibili.com/video/BV1yoEy6mEhR","description":"从蜀将到亡国，姜维的悲壮一生！","intro":"第一视角扮演姜维，经历投蜀、北伐、假降、复国梦碎。重点展现\"明知不可为而为之\"的悲剧英雄心理，结局自刎，观众泪目。","inspiration":"姜维是三国后期的\"意难平\"，沉浸式体验更能让观众共情。灵感来自\"悲情英雄\"叙事。参考《三国志·姜维传》。","problems":"问题：结局已定，缺乏悬念。解决方案：在关键节点（如剑阁）给予观众选择\"死战\"或\"撤退\"，但都导向悲剧，深化宿命感。","improvements":"增加\"历史评价\"弹幕池，让观众在结局后打分。"},{"id":38,"title":"这便是明目张胆的偏爱吧","link":"https://www.bilibili.com/video/BV1pkVA6EE9i","description":"三国CP甜向混剪，曹操爱郭嘉，刘备爱诸葛！","intro":"剪辑三国影视剧中君主对谋士的\"宠溺\"瞬间，如曹操为郭嘉哭、刘备三顾茅庐等，配上甜蜜BGM，打造\"三国CP\"安利向视频。","inspiration":"CP文化盛行，我们挖掘三国中的\"君臣情深\"素材。灵感来自\"耽美向\"历史二创。但保持适度，不歪曲史实。","problems":"问题：过度解读可能引争议。解决方案：标注\"艺术滤镜\"，强调历史友谊，非爱情。","improvements":"可发投票\"最佳CP\"，下期做专题。"},{"id":39,"title":"游戏玩这么变态吗！？","link":"https://www.bilibili.com/video/BV1vrTc6UETs","description":"奇葩游戏玩法集合，脑洞大开！","intro":"盘点《三国杀》《王者荣耀》等游戏中的\"非主流\"玩法（如全肉装诸葛亮），配合主播夸张反应，笑果十足。","inspiration":"游戏区常有\"骚套路\"视频，我们收集最奇葩的组合，加入解说和特效。灵感来自\"阴间玩法\"系列。","problems":"问题：可能误导新手。解决方案：在视频中明确提示\"娱乐玩法，请勿模仿排位\"。","improvements":"可设置\"模仿挑战\"，鼓励观众投稿自己的奇葩玩法。"},{"id":40,"title":"朵朵尽管上，对抗路眼里一个和五个没有区别","link":"https://www.bilibili.com/video/BV17bjF63EZd","description":"王者荣耀对抗路\"朵朵\"（花木兰）以一敌五，霸气！","intro":"剪辑花木兰玩家\"朵朵\"的高光操作，一人单挑五人，配合激昂解说，展现对抗路的孤独与强大。附带教学细节。","inspiration":"\"朵朵\"可能是某知名主播，我们借势制作集锦。灵感来自\"对抗路选手\"热血视频。","problems":"问题：素材重复度高。解决方案：精选罕见操作，并加入慢放和技能解析。","improvements":"增加\"反杀\"瞬间的帧率提升，更清晰。"},{"id":41,"title":"【赛博驱魔师】丹尼尔奶蛙入侵，我的灵宠刀盾狗魔化了？！","link":"https://www.bilibili.com/video/BV1ib9vBZE76","description":"AI虚拟宠物变异，赛博驱魔大战！","intro":"以虚拟主播形式，讲述自己的AI灵宠\"刀盾狗\"被\"丹尼尔奶蛙\"病毒感染，需赛博驱魔。结合实时互动，观众可发送弹幕\"净化\"帮助驱魔。","inspiration":"赛博朋克+宠物养成，灵感来自\"虚拟主播\"和\"宝可梦\"结合。我们设计原创病毒入侵剧情。","problems":"问题：互动技术复杂。解决方案：利用B站弹幕系统，设定关键词触发特效。","improvements":"开发\"灵宠图鉴\"，收集不同魔化形态。"},{"id":42,"title":"AI复刻邵氏风格《三国战纪》-大意失荆州","link":"https://www.bilibili.com/video/BV126o6BiEfw","description":"荆州之战邵氏化，关羽悲情落幕！","intro":"用AI将\"大意失荆州\"关卡重制为邵氏电影，突出夜战、水战和关羽末路的苍凉，配以二胡配乐。","inspiration":"\"大意失荆州\"是故事高潮，邵氏风格能增强戏剧张力。灵感来自《关公大战外星人》等 cult 片。","problems":"问题：夜戏场景AI难处理。解决方案：增加灯笼和火把光源，人工提亮暗部。","improvements":"可制作\"双结局\"版，若关羽突围成功会怎样。"},{"id":43,"title":"【真人】刘备三顾茅庐才请回去诸葛亮，而曹操却一连请了你五回！","link":"https://www.bilibili.com/video/BV1MQ9UBnE4E","description":"曹操重金挖你，你选择刘备还是曹操？","intro":"真人短剧，你（主角）是隐居人才，刘备三顾茅庐请你，曹操却派五波人（包括许褚、荀彧）来请，最后你拒绝曹操投刘备，理由竟是\"曹营加班太狠\"。","inspiration":"从\"人才争夺\"角度切入，对比曹刘用人策略。灵感来自\"求职\"现实梗。团队设计幽默HR对话。","problems":"问题：历史人物语言现代化需适度。解决方案：曹操台词带\"996\"\"KPI\"等但标注\"戏说\"。","improvements":"增加弹幕投票\"选曹操还是刘备\"，统计实时。"},{"id":44,"title":"曹操：典韦都被你干趴下了，你还当谋士？！","link":"https://www.bilibili.com/video/BV1Fgjv63Eoy","description":"曹操吐槽手下太能打，谋士变武将！","intro":"曹操发现自家谋士（如程昱、贾诩）其实武力值爆表，典韦不服挑战，反被打趴。设定为\"扮猪吃老虎\"喜剧。","inspiration":"《三国志》中不少谋士有武艺，我们放大这一点。灵感来自\"谋士打架\"段子。","problems":"问题：武力排名易引战。解决方案：片头声明\"纯属娱乐，不考据\"。","improvements":"可设计\"文武双全\"排行榜，定期更新。"},{"id":45,"title":"三帼演义：今天下善kou着，唯使君与瞒耳···","link":"https://www.bilibili.com/video/BV1wQEBsEYE","description":"\"三国\"变\"三帼\"，女性英雄称霸！","intro":"将三国主要角色全部娘化（如刘备、曹操为女王），用新编剧情演绎\"巾帼争霸\"，台词保留原意但改\"善kou\"为\"善谋\"。二次元画风。","inspiration":"\"娘化三国\"是经典二创方向，我们取\"帼\"（女性）谐音\"国\"。灵感来自大量女性向手游。","problems":"问题：男性观众接受度。解决方案：提供\"原版\"和\"娘化\"双版本。","improvements":"可推出\"角色换装\"海报，供收藏。"},{"id":46,"title":"【三国杀】神马超：挑衅？我是专业的！","link":"https://www.bilibili.com/video/BV1TuRuB6EpF","description":"神马超技能\"挑衅\"实战秀，无限嘲讽！","intro":"展示三国杀神马超的\"挑衅\"技能如何玩弄对手，配合幽默解说和弹幕互动，娱乐向教学。","inspiration":"神马超是新热门武将，我们趁热制作技能详解视频。灵感来自\"武将教学\"系列。","problems":"问题：技能描述复杂。解决方案：用动画演示触发机制，降低理解成本。","improvements":"设置\"挑战\"环节，观众出题，主播用神马超解局。"},{"id":47,"title":"小猫也是过上了好日子，都是猫妈妈的全力托举","link":"https://www.bilibili.com/video/BV1zRd3B6EhH","description":"动物温情：猫妈妈为小猫筑巢，类比三国母爱？","intro":"记录猫妈妈照顾幼崽的感人画面，旁白却引用三国故事（如刘备托孤）作类比，将母爱与\"托孤\"结合，形成反差温情。","inspiration":"\"托孤\"常被调侃，但赋予母爱新意。灵感来自\"动物拟人化\"短视频。我们拍摄真实猫咪素材。","problems":"问题：素材单一。解决方案：加入多组猫咪家庭镜头，丰富画面。","improvements":"可征集观众猫咪视频，做合集。"},{"id":48,"title":"我是李世民，我穿越成了曹丕，坑爹啊！","link":"https://www.bilibili.com/video/BV1cSdaBvEr5","description":"唐太宗穿成曹丕，躺赢变翻车？","intro":"李世民（灵魂）穿越到曹丕身体，本想以唐太宗之才统一三国，却发现曹丕早逝、魏国隐患重重，吐槽\"还不如当李二\"。历史系搞笑穿越。","inspiration":"\"历史人物互换\"是流行网文梗，我们选李世民与曹丕，反差巨大。灵感来自《唐砖》等穿越小说。","problems":"问题：历史知识要求高。解决方案：随情节弹出\"史实小贴士\"，普及背景。","improvements":"可开\"下一穿越\"投票，选择其他人物。"},{"id":49,"title":"六碎星锤吕布会不会梦见蔬菜汁鹅腿","link":"https://www.bilibili.com/video/BV1dF7Y6AEav","description":"吕布转行卖鹅腿，碎星锤改做蔬菜汁？","intro":"无厘头标题，内容实为王者荣耀吕布\"碎星锤\"出装与\"鹅腿\"美食的无厘头混搭，用\"梦\"串联，喜剧效果。","inspiration":"来自网络热词\"蔬菜汁鹅腿\"，我们强行关联吕布装备。灵感来自\"标题党\"艺术。","problems":"问题：内容空洞。解决方案：加入真人吃播，边吃鹅腿边解说吕布打法。","improvements":"制作\"吕布菜谱\"周边，玩笑性质。"},{"id":50,"title":"关羽刚一出来老外都在欢呼，老外有多喜欢关羽？","link":"https://www.bilibili.com/video/BV1STE26fEkX","description":"外国网友看关羽登场，疯狂打call！","intro":"剪辑外国游戏主播、影迷看到关羽出场时的激动反应，分析关羽作为中国文化符号在世界的认知度，穿插《全面战争：三国》等游戏片段。","inspiration":"关羽在海外人气极高，我们收集了大量油管反应视频。灵感来自\"文化输出\"话题。","problems":"问题：版权剪辑。解决方案：引用时标注来源，并采用\"合理使用\"原则。","improvements":"可做系列\"老外看三国英雄\"合集。"},{"id":51,"title":"潘凤温酒斩华雄，哈哈哈，太好笑了！","link":"https://www.bilibili.com/video/BV1iiEv6gETW","description":"潘凤被黑合集，搞笑名场面！","intro":"盘点潘凤\"温酒斩华雄\"前的豪言壮语和秒死结局，以及各种二创恶搞，纯搞笑。","inspiration":"潘凤是\"秒死\"网红，我们整理全网最佳二创。灵感来自B站\"潘凤\"搜索热词。","problems":"问题：老梗需新意。解决方案：加入AI模拟\"潘凤复活\"后续。","improvements":"可设计\"潘凤求生\"小游戏。"},{"id":52,"title":"这期真是战斗爽了 狗哥吕布你更pink谁呢","link":"https://www.bilibili.com/video/BV1hijD6BEpQ","description":"狗哥vs吕布，谁是真战神？","intro":"对比《王者荣耀》玩家\"狗哥\"的吕布和原始吕布的AI操作，观众投票\"更pink谁\"。战斗场面混剪，热血BGM。","inspiration":"\"狗哥\"可能是知名主播，我们借势做对战分析。灵感来自\"谁更强\"系列。","problems":"问题：主观性。解决方案：设多维评分（伤害、承伤、视野）。","improvements":"增加\"弹幕PK\"环节，实时显示票数。"},{"id":53,"title":"英雄们遇到末日可能会干嘛？","link":"https://www.bilibili.com/video/BV1tDE268EkW","description":"三国英雄穿越丧尸末日，谁会生存到最后？","intro":"假设三国英雄遭遇丧尸危机，谁最适应？诸葛亮造机关，张飞吼退丧尸，吕布战斗力爆表但没脑子……搞笑推理。","inspiration":"\"历史×末日\"是流行题材，我们套用《行尸走肉》设定。灵感来自网络段子。","problems":"问题：逻辑需自洽。解决方案：制定\"生存规则\"（体力、智力、团队），按规则推演。","improvements":"可开发\"末日三国\"桌游。"},{"id":54,"title":"三国搜打撤：摸金体验版","link":"https://www.bilibili.com/video/BV1Vk766mELC","description":"三国版\"搜打撤\"游戏，盗墓摸金！","intro":"以\"搜打撤\"玩法（搜索、打怪、撤离）为基础，融入三国盗墓元素，玩家扮演摸金校尉，在曹操疑冢中寻宝，遭遇守墓机关。","inspiration":"\"摸金\"题材火热，我们结合三国历史，设计曹操\"七十二疑冢\"探险。灵感来自《鬼吹灯》和《三国杀》摸金校尉。","problems":"问题：历史真实性与玄幻平衡。解决方案：以\"传说\"为背景，注明非正史。","improvements":"增加\"真实历史\"版块，科普曹操疑冢的考古研究。"},{"id":55,"title":"一币通关的童年，邵氏风格《威震汉中地》","link":"https://www.bilibili.com/video/BV1WUd1BkEzk","description":"街机汉中战邵氏化，一命通关挑战！","intro":"将《三国战纪》汉中地图重制为邵氏电影，同时展示玩家一命通关的实战过程，双画面（左电影右游戏）。","inspiration":"怀念街机+电影情怀，双线满足。灵感来自\"速通\"视频。","problems":"问题：游戏画面与电影风格割裂。解决方案：统一调色和滤镜，增加过渡动画。","improvements":"开放\"我的通关\"投稿，精选展示。"},{"id":56,"title":"小乔上学记","link":"https://www.bilibili.com/video/BV1Ti536EEJj","description":"小乔穿越现代校园，三国才女当学霸！","intro":"小乔穿越到现代高中，用三国智慧应对数学、体育等课程（如用兵法解数列），还带领校队赢得辩论赛。轻松校园喜剧。","inspiration":"\"古代人穿越现代\"是热门题材，小乔形象可爱，适合校园。灵感来自《寻秦记》等。","problems":"问题：现代与古代文化冲突梗需自然。解决方案：每集聚焦一个学科，如\"英语课用计谋逃课\"。","improvements":"可做\"小乔教你学历史\"角落。"},{"id":57,"title":"【绒耀幼儿园】新作上线，快来看看！","link":"https://www.bilibili.com/video/BV1obLv6PEBd","description":"绒耀幼儿园（三国幼儿版）新故事！","intro":"用毛绒玩具演绎三国幼儿版，刘备、曹操等成为幼儿园小朋友，争抢玩具、午睡闹腾，Q版可爱。","inspiration":"毛绒玩具拟人化，针对低龄和女性观众。灵感来自\"幼儿园\"系列短视频。","problems":"问题：剧情低幼，成年人观感。解决方案：埋入成人笑点（如老师是诸葛亮）。","improvements":"开发\"玩具盲盒\"周边。"},{"id":58,"title":"假如你穿越成为关羽，荆州沦陷，你会怎么做。","link":"https://www.bilibili.com/video/BV19QET6xEEH","description":"互动式历史抉择，你是关羽，守荆州还是撤？","intro":"观众扮演关羽，面对东吴偷袭，做出选择（守城、突围、求和）。每个选择导向不同结局，旨在体验\"大意失荆州\"的无奈。","inspiration":"互动视频风靡，我们选择关羽最具争议的抉择。灵感来自\"历史互动剧\"。团队基于史实推演每种结局的合理性。","problems":"问题：分支过多，制作复杂。解决方案：压缩为3个主要分支，用实拍+AI生成画面。","improvements":"可增加\"隐藏结局\"（如穿越回现代）。"},{"id":59,"title":"猫妈妈和小猫在沙漠救了一只豹子，他们成为了好朋友","link":"https://www.bilibili.com/video/BV1RcotByEw6","description":"动物版三国结义，猫豹桃园结义？","intro":"拍摄猫妈妈与小猫救助小豹子的真实记录，旁白套用\"桃园结义\"台词，将动物友谊与三国兄弟情类比，温情治愈。","inspiration":"\"跨界类比\"是我们系列特色，这次用动物友情映射三国。灵感来自\"动物拟人\"短视频。","problems":"问题：可能过度拟人。解决方案：保留动物自然行为，仅旁白艺术加工。","improvements":"制作\"三国动物\"系列，如狗熊张飞等。"},{"id":60,"title":"《喜羊羊与灰太狼》主题曲，但是新三国台词","link":"https://www.bilibili.com/video/BV1PWLu6kE6P","description":"经典动画主题曲填词，三国版喜羊羊！","intro":"将《喜羊羊》主题曲旋律保留，歌词全部替换为新三国经典台词（如\"我从未见过如此厚颜无耻之人\"），由AI演唱，画面用喜羊羊角色扮演三国人物。","inspiration":"\"动画×三国\"填词是B站传统艺能，我们选用喜羊羊因其高知名度。灵感来自\"填词翻唱\"热门。","problems":"问题：歌词押韵难。解决方案：选择声调相近的台词，不强行押韵，保留原味。","improvements":"可收集观众填词投稿，下期采用。"},{"id":61,"title":"三国世子争霸赛预赛2：子女不和，多是老人无德","link":"https://www.bilibili.com/video/BV1GFRFBREJu","description":"三国世子们比拼才艺，袁绍家祸起萧墙！","intro":"虚拟综艺，三国各路世子（曹丕、刘禅、孙登等）参加才艺大赛，袁绍几个儿子内讧，被评委吐槽\"老人无德\"。搞笑评选。","inspiration":"\"世子争霸\"是我们原创综艺系列，上期好评。灵感来自\"明星子女\"选秀。","problems":"问题：人物众多，观众脸盲。解决方案：每人为其设计标志性道具（如曹丕带剑，刘禅带玩具）。","improvements":"可开启\"世子CP\"投票。"},{"id":62,"title":"一口气4小时40分一个视频带你看完《吞食天地2诸葛孔明传》｜逐章拆解九章全剧情，全攻略：全剧情+全隐藏+全BUG+卡信收吕布周瑜夏侯惇，圆你三十年的通关梦","link":"https://www.bilibili.com/video/BV1vMVH6WEEp","description":"超长攻略，吞食天地2全细节！","intro":"4小时40分超级攻略，逐章讲解《吞食天地2诸葛孔明传》全剧情、隐藏道具、BUG利用和卡信收隐藏武将（吕布等），助力玩家完美通关。","inspiration":"《吞食天地2》是FC经典，许多玩家有未竟梦想。我们制作\"保姆级\"攻略，参考多年玩家社区经验。","problems":"问题：视频过长，观看完播率低。解决方案：分章节索引，观众可跳转。","improvements":"制作\"图文版\"同步发布，方便查阅。"},{"id":63,"title":"阅读新版海虎而面露难色的终极释天武。。。","link":"https://www.bilibili.com/video/BV1umGz6oEN1","description":"释天武读海虎漫画，表情失控！","intro":"剪辑《海虎》漫画相关搞笑片段，主角释天武阅读时露出各种颜艺，配合吐槽，纯二次元娱乐。","inspiration":"《海虎》是港漫经典，新版重制引热议。我们制作\"读后反应\"类视频。灵感来自\"漫画reaction\"。","problems":"问题：版权风险。解决方案：只引用官方授权的预告或公开片段。","improvements":"可做\"海虎×三国\"联动恶搞。"},{"id":64,"title":"古前曹操煮酒论英雄，今有梅西香槟论足坛","link":"https://www.bilibili.com/video/BV1hDJp6KEz1","description":"曹操和梅西跨界\"论英雄\"，谁更伟大？","intro":"将曹操\"煮酒论英雄\"的台词改编为足球评论，曹操（AI配音）点评梅西、C罗等球星，用三国比喻足球，如\"梅西如赵云，单骑救主\"。","inspiration":"结合世界杯热度，将历史经典对话移植到体育。灵感来自\"跨界解说\"。","problems":"问题：足球知识专业度。解决方案：邀请足球UP主合作撰写台词。","improvements":"可做\"三国球星卡\"互动。"},{"id":65,"title":"邵氏风格三国战纪《三国归一统》","link":"https://www.bilibili.com/video/BV1VPLE67EPr","description":"最终章：三国归一统，AI邵氏电影完结！","intro":"系列完结篇，用AI将统一之战（晋灭吴）转化为邵氏武侠史诗，壮烈场面+英雄落幕，向经典街机致敬。","inspiration":"系列终章，要求有闭环感。我们参考邵氏《大决斗》等结局。","problems":"问题：结尾需升华。解决方案：加入\"游戏厅\"真人彩蛋，老板关机的镜头。","improvements":"可发布\"全系列合集\"方便回顾。"},{"id":66,"title":"\"朵朵尽管刷大，对抗路来五个我也敢上！！\"","link":"https://www.bilibili.com/video/BV1gdEE6pEsb","description":"花木兰玩家豪言壮语，一打五名场面！","intro":"再现玩家\"朵朵\"在王者荣耀中刷大冲入敌阵一打五的精彩操作，配上豪言台词，燃向剪辑。","inspiration":"重复之前\"朵朵\"的梗，强化人物标签。灵感来自\"高光时刻\"集锦。","problems":"问题：素材可能不够。解决方案：混合多个类似操作，统一配音。","improvements":"可做\"朵朵\"表情包。"},{"id":67,"title":"【三国杀】神马超：总得有人递出这一颗青梅。","link":"https://www.bilibili.com/video/BV149R3B7EBs","description":"神马超台词\"青梅\"含义解读，引出三国杀新皮肤！","intro":"围绕神马超台词\"青梅\"，结合\"青梅煮酒\"典故，展示新皮肤特效，并分析台词隐藏彩蛋。","inspiration":"三国杀新皮肤预热，我们做解析视频。灵感来自官方宣传。","problems":"问题：信息可能泄露官方机密。解决方案：仅基于已发布公告。","improvements":"可预测下一款皮肤。"},{"id":68,"title":"沉浸式体验给吕布做饭有多难！","link":"https://www.bilibili.com/video/BV1YG756GEQw","description":"吕布饭量更大，脾气更爆，做顿饭险象环生！","intro":"延续\"给武将做饭\"系列，吕布要求更高（必须吃肉、带酒），稍有不满就挥戟。你需在\"三姓家奴\"的骂名中完成烹饪。","inspiration":"吕布是系列最终BOSS，我们设计最难的挑战。灵感来自吕布\"反复无常\"性格。","problems":"问题：重复感。解决方案：加入\"随机事件\"，如敌军偷袭、貂蝉点评。","improvements":"可做\"吕布满意度\"彩蛋，满星解锁隐藏CG。"},{"id":69,"title":"司马懿：他连腰子都敢吃，后腰必有伏兵！快撤！","link":"https://www.bilibili.com/video/BV1JoGv6NEYM","description":"司马懿被\"烧烤腰子\"吓退，搞笑推理！","intro":"借鉴\"张飞烤牛肺\"梗，这次司马懿在战场闻到烤腰子味，疑心是伏兵信号，急忙撤退，结果只是士兵在野炊。","inspiration":"我们成心打造\"烧烤三国\"宇宙。灵感来自食物与战争的荒诞联系。","problems":"问题：笑点相似。解决方案：每次烧烤食材不同（腰子、鸡翅、韭菜），剧情各异。","improvements":"可开发\"烧烤三国\"菜单互动。"},{"id":70,"title":"省流：本期看点，爸爸去哪了？","link":"https://www.bilibili.com/video/BV1Q5EE6nEci","description":"一句话总结本期视频，悬念\"爸爸\"是谁？","intro":"以\"省流\"形式预告本集内容，其实是调侃视频中某个角色（如刘备）消失，用\"爸爸去哪了\"制造噱头，实际是一本正经的解说。","inspiration":"\"省流\"是B站热词，我们利用其制造反转。灵感来自\"标题党\"反讽。","problems":"问题：可能被观众骂标题党。解决方案：在视频前10秒就揭示\"爸爸\"，不欺骗。","improvements":"可做\"省流挑战\"收集观众创意标题。"},{"id":71,"title":"重磅！大型三国职场真人秀今日开播！","link":"https://www.bilibili.com/video/BV1a6Eg6hELc","description":"三国群星入职同一公司，职场争斗拉开！","intro":"模拟真人秀，曹操、刘备、孙权分别带领团队入驻\"三国科技有限公司\"，争夺年度最佳部门。各种职场PUA、甩锅、内卷，影射当代职场。","inspiration":"\"职场×三国\"是我们的爆款系列，这次规模升级。灵感来自《令人心动的offer》。","problems":"问题：角色过多。解决方案：分集聚焦不同部门，如\"曹氏市场部\"。","improvements":"可增加\"职场锦囊\"小贴士。"},{"id":72,"title":"喜欢哪位英雄的现榨牛奶？马超？澜？还是张飞赵云诸葛~","link":"https://www.bilibili.com/video/BV1wNQjB1EHK","description":"无厘头投票，英雄现榨牛奶，你想喝谁的？","intro":"纯恶搞，让观众投票选择三国/王者英雄\"现榨\"的牛奶（指果汁或乳品），配上搞笑图片，没有任何实际内容。","inspiration":"来自\"选谁\"类投票梗，我们将其荒诞化。灵感来自\"无聊投票\"热潮。","problems":"问题：可能太低俗。解决方案：强调\"牛奶\"指豆奶或植物奶，健康导向。","improvements":"可做\"试喝\"视频，用饮料代表英雄。"},{"id":73,"title":"曹操特朗普科比李文亚对决三体，拯救抽象宇宙","link":"https://www.bilibili.com/video/BV1a5d5BvEom","description":"跨次元乱斗，拯救抽象宇宙！","intro":"将曹操、特朗普、科比、李文亚（虚构人物？）聚集，对抗三体人，用抽疯动画展现，全程无逻辑，纯抽象搞笑。","inspiration":"\"抽象宇宙\"是B站新兴亚文化，我们融合多领域热门人物。灵感来自\"草薙素子\"式拼贴。","problems":"问题：过于抽象，观众费解。解决方案：加入\"解说员\"提示梗来源。","improvements":"可创建\"抽象宇宙\"百科页。"},{"id":74,"title":"豆包，我能当世子吗？","link":"https://www.bilibili.com/video/BV1tuVm6UEAR","description":"用\"豆包\"AI对话，问自己能否当三国世子。","intro":"展示与AI聊天机器人\"豆包\"的对话，询问自己穿越成世子的概率，AI给出幽默分析，最后预测\"可能性为0.1%\"。","inspiration":"AI聊天互动是热点，我们结合三国身份幻想。灵感来自\"与AI聊天\"系列。","problems":"问题：对话内容依赖AI回复，不可控。解决方案：预设问题，筛选回复。","improvements":"可让观众提问题，下期回答。"},{"id":75,"title":"关羽：一个败军之将，是怎么被封神一千八百年的？他经历了什么？| 睡前故事，安神助眠","link":"https://www.bilibili.com/video/BV1dDJK6cEy4","description":"关羽封神之路，助眠历史故事！","intro":"慢节奏讲述关羽从败军之将到武圣的演变过程，结合佛教、道教、儒家影响，配以低沉旁白和轻柔音乐，适合睡前听。","inspiration":"\"睡前助眠\"视频是B站新品类，我们选择关羽神化历程，内容深度但语调舒缓。灵感来自\"安眠历史\"频道。","problems":"问题：内容枯燥可能真睡着。解决方案：适当加入趣味小插曲提神。","improvements":"可做\"助眠故事\"系列，每期一位人物。"},{"id":76,"title":"邵氏风格AI《三国战纪》第六关","link":"https://www.bilibili.com/video/BV1PmRDBREow","description":"第六关：华容道，AI邵氏最终章！","intro":"系列第六关，华容道关羽释曹操，用AI生成邵氏电影质感，突出义释的悲情与宿命。","inspiration":"华容道是系列高潮，为系列画句号。灵感来自邵氏《刺马》。","problems":"问题：结局已定，情感难渲染。解决方案：强化关云长\"义\"的挣扎。","improvements":"可发布\"原声带\"音乐。"},{"id":77,"title":"《丞相哭哭》大合集……后续在纸糊","link":"https://www.bilibili.com/video/BV1zwd5BCEDb","description":"诸葛亮哭戏混剪，纸糊可能有续集？","intro":"收集诸葛亮在各类影视剧中的哭泣片段，配上搞笑字幕和音效，结尾说\"后续在纸糊（知乎）\"调侃。","inspiration":"诸葛亮\"哭\"是名场面，我们做合集。灵感来自\"哭戏盘点\"。","problems":"问题：易生悲情，但我们做搞笑向。解决方案：用欢快BGM冲淡悲伤。","improvements":"可做\"笑哭\"对比版。"},{"id":78,"title":"【三顾茅庐】咕嘎Doro桃园结义，菲比火攻诸葛白子","link":"https://www.bilibili.com/video/BV1Y2Ln6xEDt","description":"虚拟主播（咕嘎Doro）与AI菲比演三顾茅庐，火攻搞笑版！","intro":"虚拟主播咕嘎Doro扮演刘备，AI菲比扮演诸葛亮，用火攻（实为烧烤）搞笑演绎三顾茅庐，最后结义吃烧烤。","inspiration":"虚拟主播联动，我们设计剧本。灵感来自\"Vup×历史\"二创。","problems":"问题：虚拟主播动作有限。解决方案：用对话和表情包弥补。","improvements":"可做\"下集\"投票。"},{"id":79,"title":"【修复新三国逻辑】12期 刘表欺负小孩 王允精神错乱","link":"https://www.bilibili.com/video/BV1TfdYB7Efs","description":"指出《新三国》逻辑bug，刘表、王允篇！","intro":"继续挑刺《新三国》，本期聚焦刘表对幼子态度、王允连环计中的逻辑漏洞，用正史和常识调侃。","inspiration":"\"修复逻辑\"系列已有11期，我们延续。灵感来自\"吐槽新三国\"社区。","problems":"问题：可能被认为吹毛求疵。解决方案：片头声明\"娱乐吐槽，不否定剧作\"。","improvements":"可做\"新三国神台词\"集锦。"},{"id":80,"title":"事情朝着不可控的方向发展了","link":"https://www.bilibili.com/video/BV1umj36ZEVL","description":"总结+彩蛋，系列恶搞集锦！","intro":"本视频是对前面所有内容的总结，包含拍摄花絮、NG镜头和未来计划，标题呼应\"不可控\"。","inspiration":"作为终章，我们展示幕后，拉近与观众距离。灵感来自\"花絮\"类视频。","problems":"问题：花絮可能无聊。解决方案：剪辑最有意思的出糗瞬间。","improvements":"可征集观众\"二创\"花絮。"}];
+const SCORING_SYSTEM = [{"name":"创意与叙事","max":40,"items":[{"name":"故事完整性","max":15},{"name":"情感表达","max":10},{"name":"内容原创性","max":10},{"name":"主题契合度","max":5}]},{"name":"技术实现","max":30,"items":[{"name":"updream应用深度","max":15},{"name":"技术创新性","max":8},{"name":"画面完成度","max":7}]},{"name":"风格特色","max":20,"items":[{"name":"视听语言表现力","max":10},{"name":"个人风格辨识度","max":7},{"name":"艺术审美","max":3}]},{"name":"过程完整性","max":10,"items":[{"name":"创作问卷完整性","max":4},{"name":"创作思路阐述","max":6}]}];
+const JUDGES = ["评委一","评委二","评委三","评委四","评委五","评委六","评委七","评委八","评委九","评委十","评委十一","评委十二","评委十三","评委十四","评委十五"];
+const STORAGE_PREFIX = 'aigc_camp_scoring';
+let currentJudge = '';
+let userRole = 'judge';
+let currentFilter = 'all';
+let currentWorkId = null;
+let summaryData = [];
+const coverCache = {};
+
+// ===== Supabase 初始化 =====
+let supabaseClient = null;
+let scoresCache = {};        // 内存缓存，格式同 localStorage
+let scoresCacheLoaded = false;
+
+function initSupabase() {
+  if (window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    return true;
+  }
+  return false;
+}
+
+// ===== 数据层：内存 + Supabase 双写 =====
+function getStorageKey() {
+  return STORAGE_PREFIX + '_' + currentJudge;
+}
+
+function getStore() {
+  return scoresCache;
+}
+
+function saveStore(s) {
+  scoresCache = s;
+  // 同时写入 localStorage 作为备份
+  try { localStorage.setItem(getStorageKey(), JSON.stringify(s)); } catch(e) {}
+}
+
+function getScores() {
+  if (!scoresCache.scores) scoresCache.scores = {};
+  return scoresCache.scores;
+}
+
+function saveScores(sc) {
+  const s = getStore();
+  s.scores = sc;
+  saveStore(s);
+}
+
+// 从 Supabase 加载某个评委的所有评分
+async function loadScoresFromSupabase(judgeName) {
+  if (!supabaseClient) return false;
+  try {
+    const { data, error } = await supabaseClient
+      .from('scores')
+      .select('*')
+      .eq('judge', judgeName);
+    if (error) throw error;
+    
+    const result = { judge: judgeName, scores: {} };
+    if (data) {
+      data.forEach(row => {
+        result.scores[row.work_id] = {
+          scores: row.scores || {},
+          comment: row.comment || '',
+          ts: row.ts || Date.now()
+        };
+      });
+    }
+    scoresCache = result;
+    scoresCacheLoaded = true;
+    return true;
+  } catch (e) {
+    console.warn('Supabase 加载失败，使用本地备份', e);
+    // 降级到 localStorage
+    try {
+      const local = JSON.parse(localStorage.getItem(getStorageKey()) || '{}');
+      if (local.judge === judgeName) {
+        scoresCache = local;
+        return true;
+      }
+    } catch(e2) {}
+    return false;
+  }
+}
+
+// 将单个作品评分保存到 Supabase（upsert）
+async function saveScoreToSupabase(workId, scoreObj, comment) {
+  if (!supabaseClient) return;
+  try {
+    const { error } = await supabaseClient
+      .from('scores')
+      .upsert({
+        judge: currentJudge,
+        work_id: workId,
+        scores: scoreObj,
+        comment: comment || '',
+        ts: Date.now()
+      }, { onConflict: 'judge,work_id' });
+    if (error) throw error;
+  } catch (e) {
+    console.warn('Supabase 保存失败', e);
+    showToast('云端同步失败，本地已保存', 'error');
+  }
+}
+
+// 从 Supabase 获取所有评委数据（汇总用）
+async function fetchAllFromSupabase() {
+  if (!supabaseClient) return [];
+  try {
+    const { data, error } = await supabaseClient
+      .from('scores')
+      .select('*');
+    if (error) throw error;
+    return data || [];
+  } catch (e) {
+    console.warn('汇总加载失败', e);
+    showToast('无法连接云端', 'error');
+    return [];
+  }
+}
+
+// 验证管理员密码
+async function verifyAdminPassword(inputPwd) {
+  if (!supabaseClient) return inputPwd === 'aigc2026'; // 降级到硬编码
+  try {
+    const { data, error } = await supabaseClient
+      .from('config')
+      .select('value')
+      .eq('key', 'admin_password')
+      .single();
+    if (error) throw error;
+    return data && data.value === inputPwd;
+  } catch (e) {
+    return inputPwd === 'aigc2026'; // 降级
+  }
+}
+
+// ===== 原有逻辑，仅修改数据层 =====
+async function fetchCover(bvid) {
+  if (!bvid) return null;
+  if (coverCache[bvid]) return coverCache[bvid];
+  if (coverCache[bvid] === '') return null;
+  try {
+    const resp = await fetch('https://api.bilibili.com/x/web-interface/view?bvid=' + bvid);
+    const data = await resp.json();
+    if (data.code === 0 && data.data && data.data.pic) {
+      coverCache[bvid] = data.data.pic;
+      return data.data.pic;
+    }
+  } catch(e) {}
+  coverCache[bvid] = '';
+  return null;
+}
+
+function loadCoverImg(container, bvid, isDetail) {
+  if (!bvid || !container) return;
+  container.textContent = '加载中...';
+  fetchCover(bvid).then(url => {
+    if (!url || !container.parentNode) return;
+    const img = document.createElement('img');
+    if (isDetail) { img.style.cssText = 'width:100%;display:block'; } 
+    else { img.className = 'poster'; }
+    img.src = url;
+    img.loading = 'lazy';
+    img.onerror = function() {
+      container.className = isDetail ? 'placeholder' : 'poster-placeholder';
+      container.textContent = '封面加载失败';
+    };
+    container.innerHTML = '';
+    container.appendChild(img);
+  });
+}
+
+function renderJudgeList() {
+  const list = document.getElementById('judgeList');
+  let html = '';
+  JUDGES.forEach(j => {
+    html += '<div class="judge-chip" data-name="' + escapeHtml(j) + '" onclick="selectJudge(this)">' + escapeHtml(j) + '</div>';
+  });
+  list.innerHTML = html;
+}
+
+function selectJudge(el) {
+  document.querySelectorAll('.judge-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentJudge = el.getAttribute('data-name');
+  document.getElementById('loginBtn').disabled = false;
+}
+
+async function doLogin() {
+  if (!currentJudge) { showToast('请选择评委', 'error'); return; }
+  
+  document.getElementById('loginBtn').disabled = true;
+  document.getElementById('loginBtn').textContent = '加载中...';
+  
+  // 从 Supabase 加载该评委数据
+  const ok = await loadScoresFromSupabase(currentJudge);
+  
+  // 统计已打分数量
+  const s = getStore();
+  const done = s.scores ? Object.keys(s.scores).filter(k => s.scores[k] && s.scores[k].scores && Object.keys(s.scores[k].scores).length > 0).length : 0;
+  
+  document.getElementById('loginBtn').disabled = false;
+  document.getElementById('loginBtn').textContent = '开始打分';
+  
+  showMain();
+  if (done > 0) {
+    setTimeout(() => showToast('欢迎回来！云端已恢复 ' + done + ' 个作品的打分数据', 'success'), 300);
+  } else {
+    showToast('开始打分，数据将自动保存到云端', 'success');
+  }
+}
+
+function showMain() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('mainPage').style.display = 'block';
+  document.getElementById('judgeInfo').textContent = '· ' + currentJudge;
+  if (userRole === 'admin') {
+    document.getElementById('tab-scoring').style.display = 'none';
+    document.getElementById('tab-summary').style.display = 'none';
+    document.getElementById('scoringContent').style.display = 'none';
+    document.getElementById('detailContent').style.display = 'none';
+    document.getElementById('summaryContent').style.display = 'block';
+    document.getElementById('progressBadge').style.display = 'none';
+    document.getElementById('btnExport').style.display = 'none';
+    renderSummary();
+  } else {
+    document.getElementById('tab-scoring').style.display = '';
+    document.getElementById('tab-summary').style.display = 'none';
+    document.getElementById('progressBadge').style.display = '';
+    document.getElementById('btnExport').style.display = '';
+    document.getElementById('scoringContent').style.display = 'block';
+    document.getElementById('summaryContent').style.display = 'none';
+    renderWorks();
+    updateProgress();
+  }
+}
+
+async function doLoginAdmin() {
+  const pwd = prompt('请输入汇总管理密码：');
+  if (!pwd) return;
+  
+  const valid = await verifyAdminPassword(pwd);
+  if (!valid) {
+    showToast('密码错误', 'error');
+    return;
+  }
+  
+  currentJudge = '汇总人';
+  userRole = 'admin';
+  showMain();
+}
+
+function logout() {
+  if (!confirm('确定退出吗？打分数据不会丢失。')) return;
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('floatingPanel').classList.remove('show');
+  currentJudge = '';
+  userRole = 'judge';
+  scoresCache = {};
+  scoresCacheLoaded = false;
+  document.querySelectorAll('.judge-chip').forEach(c => c.classList.remove('active'));
+  document.getElementById('loginBtn').disabled = true;
+}
+
+function init() {
+  initSupabase();
+  renderJudgeList();
+  // 从 localStorage 恢复缓存（离线可用）
+  if (!scoresCacheLoaded) {
+    // 不自动加载，等 doLogin 时再加载
+  }
+}
+
+function updateProgress() {
+  const scores = getScores();
+  let complete = 0;
+  let partial = 0;
+  WORKS.forEach(w => {
+    const st = getScoreStatus(w.id);
+    if (st === 'complete') complete++;
+    else if (st === 'partial') partial++;
+  });
+  let html = '已完成 <span class="done">' + complete + '</span>/' + WORKS.length;
+  if (partial > 0) html += ' <span style="color:#d46b08;font-size:10px">（' + partial + '个未打全）</span>';
+  document.getElementById('progressBadge').innerHTML = html;
+}
+
+function getWorkScore(workId) {
+  const scores = getScores();
+  return scores[workId] || null;
+}
+
+function isScored(workId) {
+  const s = getWorkScore(workId);
+  return s && s.scores && Object.keys(s.scores).length > 0;
+}
+
+function getScoreStatus(workId) {
+  const s = getWorkScore(workId);
+  if (!s || !s.scores || Object.keys(s.scores).length === 0) return 'none';
+  let total = 0;
+  let zeroCount = 0;
+  Object.values(s.scores).forEach(v => {
+    const n = parseInt(v) || 0;
+    total += n;
+    if (n === 0) zeroCount++;
+  });
+  if (total === 0) return 'none';
+  if (zeroCount > 0) return 'partial';
+  return 'complete';
+}
+
+function getWorkTotal(workId) {
+  const s = getWorkScore(workId);
+  if (!s || !s.scores) return 0;
+  let total = 0;
+  Object.values(s.scores).forEach(v => total += parseInt(v) || 0);
+  return total;
+}
+
+function getWorkTs(workId) {
+  const s = getWorkScore(workId);
+  return (s && s.ts) || 0;
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderWorks();
+}
+
+function renderWorks() {
+  const search = document.getElementById('searchBox').value.toLowerCase();
+  const grid = document.getElementById('worksGrid');
+  let filtered = [];
+  WORKS.forEach(w => {
+    if (search && !w.title.toLowerCase().includes(search)) return;
+    const status = getScoreStatus(w.id);
+    if (currentFilter === 'done' && status === 'none') return;
+    if (currentFilter === 'pending' && status !== 'none') return;
+    filtered.push(w);
+  });
+  filtered.sort((a, b) => {
+    const sa = getScoreStatus(a.id);
+    const sb = getScoreStatus(b.id);
+    const aScored = sa !== 'none';
+    const bScored = sb !== 'none';
+    if (currentFilter === 'done') { return getWorkTotal(b.id) - getWorkTotal(a.id); }
+    if (aScored && bScored) return getWorkTs(b.id) - getWorkTs(a.id);
+    if (aScored) return -1;
+    if (bScored) return 1;
+    return a.id - b.id;
+  });
+  let html = '';
+  filtered.forEach(w => {
+    const status = getScoreStatus(w.id);
+    const bvid = extractBvid(w.link);
+    let cardClass = '';
+    let statusTag = '';
+    if (status === 'complete') { cardClass = ' scored'; statusTag = '<span class="status-tag done">' + getWorkTotal(w.id) + '分</span>'; }
+    else if (status === 'partial') { cardClass = ' partial'; statusTag = '<span class="status-tag partial">部分' + getWorkTotal(w.id) + '分</span>'; }
+    else { statusTag = '<span class="status-tag pending">未打分</span>'; }
+    html += '<div class="work-card' + cardClass + '" onclick="openDetail(' + w.id + ')">';
+    html += '<div class="poster-placeholder" data-bvid="' + bvid + '">加载中...</div>';
+    html += '<div class="card-body"><div class="card-title">' + escapeHtml(w.title) + '</div>';
+    html += '<div class="card-desc">' + escapeHtml(w.description) + '</div>';
+    html += '<div class="card-footer"><span class="card-id">#' + w.id + '</span>' + statusTag;
+    html += '</div></div></div>';
+  });
+  if (filtered.length === 0) {
+    html = '<div class="empty-state"><div class="icon">&#128269;</div><p>没有找到匹配的作品</p></div>';
+  }
+  grid.innerHTML = html;
+  grid.querySelectorAll('[data-bvid]').forEach(el => {
+    loadCoverImg(el, el.getAttribute('data-bvid'), false);
+  });
+}
+
+function openDetail(workId) {
+  currentWorkId = workId;
+  const w = WORKS.find(x => x.id === workId);
+  if (!w) return;
+  document.getElementById('scoringContent').style.display = 'none';
+  document.getElementById('detailContent').style.display = 'block';
+  renderDetail(w);
+  window.scrollTo(0, 0);
+}
+
+function tryBackToList() {
+  const existing = getWorkScore(currentWorkId);
+  const existingScores = existing && existing.scores ? existing.scores : {};
+  const existingComment = existing && existing.comment ? existing.comment : '';
+  let changed = false;
+  document.querySelectorAll('.score-item input[type="number"]').forEach(inp => {
+    const key = inp.dataset.key;
+    const oldVal = existingScores[key] || 0;
+    const newVal = parseInt(inp.value) || 0;
+    if (newVal !== oldVal) changed = true;
+  });
+  if (document.getElementById('commentInput') && document.getElementById('commentInput').value.trim() !== existingComment) changed = true;
+  if (changed) {
+    if (!confirm('您有未保存的修改，确定返回列表吗？')) return;
+  }
+  backToList();
+}
+
+function backToList() {
+  document.getElementById('detailContent').style.display = 'none';
+  document.getElementById('scoringContent').style.display = 'block';
+  document.getElementById('floatingPanel').classList.remove('show');
+  renderWorks();
+  updateProgress();
+}
+
+function renderDetail(w) {
+  const existing = getWorkScore(w.id);
+  const existingScores = existing && existing.scores ? existing.scores : {};
+  const existingComment = existing && existing.comment ? existing.comment : '';
+  const bvid = extractBvid(w.link);
+  let html = '<div class="detail-page" style="display:block">';
+  html += '<div class="detail-header">';
+  html += '<div class="detail-poster"><div class="placeholder" id="detailCover" data-bvid="' + bvid + '">加载中...</div></div>';
+  html += '<div class="detail-info">';
+  html += '<h2><a href="' + w.link + '" target="_blank">' + escapeHtml(w.title) + '</a></h2>';
+  html += '<div class="desc">' + escapeHtml(w.description) + '</div>';
+  html += '<div class="detail-meta"><span class="meta-tag">#' + w.id + '</span><span class="meta-tag">' + bvid + '</span><a href="' + w.link + '" target="_blank" class="goto-work-btn" title="在B站观看">前往作品 &#8599;</a></div>';
+  html += '</div></div>';
+  html += '<div class="detail-sections">';
+  html += '<div class="detail-section"><h4>作品简介</h4><p>' + escapeHtml(w.intro) + '</p></div>';
+  html += '<div class="detail-section"><h4>创意来源与灵感</h4><p>' + escapeHtml(w.inspiration) + '</p></div>';
+  html += '<div class="detail-section"><h4>创作问题与解决方案</h4><p>' + escapeHtml(w.problems) + '</p></div>';
+  html += '<div class="detail-section"><h4>可优化之处</h4><p>' + escapeHtml(w.improvements) + '</p></div>';
+  html += '</div>';
+  html += '<div class="scoring-panel"><h3>评分表</h3>';
+  SCORING_SYSTEM.forEach((dim, di) => {
+    let dimTotal = 0;
+    html += '<div class="dimension-block">';
+    html += '<div class="dimension-header"><span class="dimension-name">' + dim.name + '</span><span class="dimension-score" id="dim_' + di + '">0<span class="max">/' + dim.max + '</span></span></div>';
+    html += '<div class="score-items">';
+    dim.items.forEach((item, ii) => {
+      const key = 'd' + di + '_i' + ii;
+      const val = existingScores[key] || '';
+      if (val) dimTotal += parseInt(val);
+      html += '<div class="score-item"><label>' + item.name + '<span class="max-score">/' + item.max + '</span></label>';
+      html += '<input type="number" min="0" max="' + item.max + '" value="' + val + '" data-key="' + key + '" data-max="' + item.max + '" data-dim="' + di + '" oninput="onScoreInput(this)"></div>';
+    });
+    html += '</div></div>';
+  });
+  let grandTotal = 0;
+  Object.values(existingScores).forEach(v => grandTotal += parseInt(v) || 0);
+  html += '<div class="total-score-bar"><span class="label">总分</span><span class="value" id="grandTotal">' + grandTotal + '</span></div>';
+  html += '</div>';
+  html += '<div class="comment-section"><h4>评语（选填）</h4><textarea id="commentInput" placeholder="请输入评语..." maxlength="500">' + escapeHtml(existingComment) + '</textarea></div>';
+  html += '<div class="detail-actions">';
+  html += '<button class="btn btn-outline btn-lg" onclick="tryBackToList()">返回列表</button>';
+  html += '<button class="btn btn-primary btn-lg" onclick="saveScore()">保存评分</button>';
+  html += '</div>';
+  html += '</div>';
+  document.getElementById('detailPage').innerHTML = html;
+  SCORING_SYSTEM.forEach((dim, di) => {
+    let dt = 0;
+    document.querySelectorAll('input[data-dim="' + di + '"]').forEach(inp => { dt += parseInt(inp.value) || 0; });
+    const el = document.getElementById('dim_' + di);
+    if (el) el.innerHTML = dt + '<span class="max">/' + dim.max + '</span>';
+  });
+  const dc = document.getElementById('detailCover');
+  if (dc) loadCoverImg(dc, bvid, true);
+  document.getElementById('fpTotal').textContent = grandTotal;
+  document.getElementById('floatingPanel').classList.add('show');
+}
+
+function onScoreInput(input) {
+  const max = parseInt(input.dataset.max);
+  let val = parseInt(input.value);
+  if (isNaN(val)) val = 0;
+  if (val > max) { input.classList.add('over-max'); showToast('该项满分' + max + '分', 'error'); }
+  else { input.classList.remove('over-max'); }
+  if (val < 0) { val = 0; input.value = 0; }
+  const dimIdx = input.dataset.dim;
+  let dimTotal = 0;
+  document.querySelectorAll('input[data-dim="' + dimIdx + '"]').forEach(inp => { dimTotal += parseInt(inp.value) || 0; });
+  const dimEl = document.getElementById('dim_' + dimIdx);
+  if (dimEl) { dimEl.innerHTML = dimTotal + '<span class="max">/' + SCORING_SYSTEM[dimIdx].max + '</span>'; }
+  let grandTotal = 0;
+  document.querySelectorAll('.score-item input[type="number"]').forEach(inp => { grandTotal += parseInt(inp.value) || 0; });
+  document.getElementById('grandTotal').textContent = grandTotal;
+  const fp = document.getElementById('fpTotal');
+  if (fp) fp.textContent = grandTotal;
+}
+
+async function saveScore() {
+  const scores = {};
+  let hasScore = false;
+  let hasError = false;
+  document.querySelectorAll('.score-item input[type="number"]').forEach(inp => {
+    if (hasError) return;
+    const key = inp.dataset.key;
+    const max = parseInt(inp.dataset.max);
+    let val = parseInt(inp.value);
+    if (isNaN(val)) val = 0;
+    if (val > max) { showToast('有评分项超过满分', 'error'); inp.focus(); hasError = true; return; }
+    if (val < 0) val = 0;
+    scores[key] = val;
+    if (val > 0) hasScore = true;
+  });
+  if (hasError) return;
+  if (!hasScore) { showToast('请至少给一项评分', 'error'); return; }
+  
+  const comment = document.getElementById('commentInput').value.trim();
+  const allScores = getScores();
+  allScores[currentWorkId] = { scores: scores, comment: comment, ts: Date.now() };
+  saveScores(allScores);
+  
+  showToast('评分已保存（本地）', 'success');
+  
+  // 同步到 Supabase（后台静默执行）
+  await saveScoreToSupabase(currentWorkId, scores, comment);
+  // 更新进度
+  updateProgress();
+}
+
+function exportData() {
+  const scores = getScores();
+  const scoredWorks = Object.keys(scores).filter(k => scores[k] && scores[k].scores && Object.keys(scores[k].scores).length > 0);
+  if (scoredWorks.length === 0) { showToast('还没有评分数据', 'error'); return; }
+  const exportObj = {
+    judge: currentJudge,
+    exportDate: new Date().toISOString(),
+    totalWorks: WORKS.length,
+    scoredCount: scoredWorks.length,
+    scores: {}
+  };
+  scoredWorks.forEach(workId => {
+    const s = scores[workId];
+    const w = WORKS.find(x => x.id === parseInt(workId));
+    const detail = { title: w ? w.title : '', bvid: w ? extractBvid(w.link) : '', comment: s.comment || '' };
+    SCORING_SYSTEM.forEach((dim, di) => {
+      let dt = 0;
+      dim.items.forEach((item, ii) => {
+        const v = s.scores['d' + di + '_i' + ii] || 0;
+        detail[item.name] = v;
+        dt += v;
+      });
+      detail[dim.name + '_小计'] = dt;
+    });
+    let total = 0;
+    Object.values(s.scores).forEach(v => total += parseInt(v) || 0);
+    detail['总分'] = total;
+    exportObj.scores[workId] = detail;
+  });
+  const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'AIGC优才创作营评分_' + currentJudge + '_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('已导出' + scoredWorks.length + '个作品', 'success');
+}
+
+function switchMode(mode) {
+  document.getElementById('scoringContent').style.display = mode === 'scoring' ? 'block' : 'none';
+  document.getElementById('detailContent').style.display = 'none';
+  document.getElementById('summaryContent').style.display = mode === 'summary' ? 'block' : 'none';
+  document.getElementById('tab-scoring').classList.toggle('active', mode === 'scoring');
+  document.getElementById('tab-summary').classList.toggle('active', mode === 'summary');
+}
+
+// ===== 汇总：从云端加载 =====
+async function loadSummaryFromCloud() {
+  const btn = document.getElementById('loadCloudBtn');
+  btn.disabled = true;
+  btn.textContent = '加载中...';
+  
+  const rows = await fetchAllFromSupabase();
+  
+  if (rows.length === 0) {
+    showToast('暂无数据，请确认评委已提交评分', 'error');
+    btn.disabled = false;
+    btn.textContent = '从云端加载汇总';
+    return;
+  }
+  
+  // 转换为 summaryData 格式（同导出 JSON 格式）
+  const judgesMap = {};
+  rows.forEach(row => {
+    if (!judgesMap[row.judge]) {
+      judgesMap[row.judge] = { judge: row.judge, scores: {} };
+    }
+    const workId = row.work_id;
+    const work = WORKS.find(w => w.id === workId);
+    const detail = {
+      title: work ? work.title : '',
+      bvid: work ? extractBvid(work.link) : '',
+      comment: row.comment || ''
+    };
+    // 还原维度分类
+    SCORING_SYSTEM.forEach((dim, di) => {
+      let dt = 0;
+      dim.items.forEach((item, ii) => {
+        const v = row.scores['d' + di + '_i' + ii] || 0;
+        detail[item.name] = v;
+        dt += v;
+      });
+      detail[dim.name + '_小计'] = dt;
+    });
+    let total = 0;
+    Object.values(row.scores || {}).forEach(v => total += parseInt(v) || 0);
+    detail['总分'] = total;
+    judgesMap[row.judge].scores[workId] = detail;
+  });
+  
+  summaryData = Object.values(judgesMap);
+  
+  btn.disabled = false;
+  btn.textContent = '从云端加载汇总';
+  
+  if (summaryData.length > 0) {
+    showToast('成功加载 ' + summaryData.length + ' 位评委的数据', 'success');
+    renderSummary();
+  }
+}
+
+function renderSummary() {
+  const info = document.getElementById('judgeFilesInfo');
+  const wrap = document.getElementById('summaryTableWrap');
+  if (summaryData.length === 0) {
+    info.textContent = '暂无数据，点击上方按钮加载';
+    wrap.innerHTML = '';
+    return;
+  }
+  info.textContent = '已加载 ' + summaryData.length + ' 位评委数据';
+  document.getElementById('exportSummaryBtn').style.display = 'inline-block';
+  document.getElementById('clearSummaryBtn').style.display = 'inline-block';
+  
+  const allItems = [];
+  SCORING_SYSTEM.forEach((dim, di) => {
+    dim.items.forEach((item, ii) => {
+      allItems.push({ name: item.name, max: item.max, dim: dim.name });
+    });
+  });
+  
+  const wa = {};
+  summaryData.forEach(jd => {
+    Object.entries(jd.scores).forEach(([wid, d]) => {
+      if (!wa[wid]) wa[wid] = { title: d.title, bvid: d.bvid, judges: 0, totalSum: 0, dimSums: {}, itemSums: {}, comments: [] };
+      wa[wid].judges++;
+      wa[wid].totalSum += d['总分'] || 0;
+      SCORING_SYSTEM.forEach(dim => {
+        if (!wa[wid].dimSums[dim.name]) wa[wid].dimSums[dim.name] = 0;
+        wa[wid].dimSums[dim.name] += d[dim.name + '_小计'] || 0;
+      });
+      allItems.forEach(item => {
+        if (!wa[wid].itemSums[item.name]) wa[wid].itemSums[item.name] = 0;
+        wa[wid].itemSums[item.name] += d[item.name] || 0;
+      });
+      if (d.comment) wa[wid].comments.push({ judge: jd.judge, text: d.comment });
+    });
+  });
+  
+  const wl = Object.entries(wa).map(([id, d]) => ({ id: parseInt(id), ...d, avgTotal: d.totalSum / d.judges })).sort((a, b) => b.avgTotal - a.avgTotal);
+  
+  let html = '<table class="summary-table"><thead><tr><th>排名</th><th>#</th><th>作品标题</th>';
+  SCORING_SYSTEM.forEach(dim => { html += '<th>' + dim.name + '<br><span style="font-size:9px">/' + dim.max + '</span></th>'; });
+  allItems.forEach(item => { html += '<th>' + item.name + '<br><span style="font-size:9px">/' + item.max + '</span></th>'; });
+  html += '<th>总分<br><span style="font-size:9px">/100</span></th><th>评委</th><th>评语</th></tr></thead><tbody>';
+  
+  wl.forEach((w, idx) => {
+    html += '<tr><td class="rank">' + (idx + 1) + '</td><td>' + w.id + '</td><td class="work-title"><a href="https://www.bilibili.com/video/' + w.bvid + '" target="_blank" style="color:var(--pri);text-decoration:none">' + escapeHtml(w.title) + '</a></td>';
+    SCORING_SYSTEM.forEach(dim => { html += '<td>' + (w.dimSums[dim.name] / w.judges).toFixed(1) + '</td>'; });
+    allItems.forEach(item => { html += '<td>' + (w.itemSums[item.name] / w.judges).toFixed(1) + '</td>'; });
+    html += '<td class="total-avg">' + w.avgTotal.toFixed(1) + '</td><td>' + w.judges + '</td>';
+    html += '<td style="text-align:left;max-width:200px">';
+    if (w.comments.length > 0) {
+      w.comments.forEach(c => { html += '<div style="margin-bottom:2px;padding:2px 4px;background:#fafafa;border-radius:3px;font-size:10px"><b>' + escapeHtml(c.judge) + '：</b>' + escapeHtml(c.text) + '</div>'; });
+    } else { html += '<span style="color:#ccc">无</span>'; }
+    html += '</td></tr>';
+  });
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+}
+
+function exportSummary() {
+  if (summaryData.length === 0) { showToast('没有汇总数据', 'error'); return; }
+  const allItems = [];
+  SCORING_SYSTEM.forEach((dim, di) => {
+    dim.items.forEach((item, ii) => { allItems.push({ name: item.name, dim: dim.name }); });
+  });
+  let csv = '\ufeff排名,作品ID,作品标题,';
+  SCORING_SYSTEM.forEach(dim => { csv += dim.name + '(均分),'; });
+  allItems.forEach(item => { csv += item.name + '(均分),'; });
+  csv += '总分(均分),评委数,评语\n';
+  
+  const wa = {};
+  summaryData.forEach(jd => {
+    Object.entries(jd.scores).forEach(([wid, d]) => {
+      if (!wa[wid]) wa[wid] = { title: d.title, judges: 0, totalSum: 0, dimSums: {}, itemSums: {}, comments: [] };
+      wa[wid].judges++;
+      wa[wid].totalSum += d['总分'] || 0;
+      SCORING_SYSTEM.forEach(dim => {
+        if (!wa[wid].dimSums[dim.name]) wa[wid].dimSums[dim.name] = 0;
+        wa[wid].dimSums[dim.name] += d[dim.name + '_小计'] || 0;
+      });
+      allItems.forEach(item => {
+        if (!wa[wid].itemSums[item.name]) wa[wid].itemSums[item.name] = 0;
+        wa[wid].itemSums[item.name] += d[item.name] || 0;
+      });
+      if (d.comment) wa[wid].comments.push('[' + jd.judge + ']' + d.comment);
+    });
+  });
+  
+  const sorted = Object.entries(wa).map(([id, d]) => ({ id: parseInt(id), ...d, avgTotal: d.totalSum / d.judges })).sort((a, b) => b.avgTotal - a.avgTotal);
+  sorted.forEach((w, idx) => {
+    csv += (idx + 1) + ',' + w.id + ',' + escapeCsv(w.title) + ',';
+    SCORING_SYSTEM.forEach(dim => { csv += (w.dimSums[dim.name] / w.judges).toFixed(1) + ','; });
+    allItems.forEach(item => { csv += (w.itemSums[item.name] / w.judges).toFixed(1) + ','; });
+    csv += w.avgTotal.toFixed(1) + ',' + w.judges + ',' + escapeCsv(w.comments.join(' | ')) + '\n';
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'AIGC优才创作营评分汇总_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('汇总表已导出', 'success');
+}
+
+function clearSummary() {
+  summaryData = [];
+  renderSummary();
+  document.getElementById('exportSummaryBtn').style.display = 'none';
+  document.getElementById('clearSummaryBtn').style.display = 'none';
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.className = 'toast'; }, 2000);
+}
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+function escapeCsv(s) {
+  if (!s) return '';
+  s = String(s);
+  if (s.includes(',') || s.includes('"') || s.includes('\n')) { s = '"' + s.replace(/"/g, '""') + '"'; }
+  return s;
+}
+
+function extractBvid(link) {
+  if (!link) return '';
+  const m = link.match(/BV[a-zA-Z0-9]+/);
+  return m ? m[0] : '';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  init();
+});
+</script>
+</body>
+</html>
